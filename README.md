@@ -11,6 +11,10 @@ Angezeigt werden nur:
 - **Vorhersage** – 7-Tage-Vorhersage der Station (meteoblue)
 - **5-Min** – rollierende 24 Stunden (Temperatur, Regen, Wind, Luftfeuchte + Tabelle)
 
+Die Diagramme zeigen beim Tippen oder Klicken den Messwert und Zeitpunkt. Mit den
+Pfeiltasten lässt sich der gewählte Messpunkt ändern. Die Bodentemperatur ist ein
+Stundenwert; der zugehörige Zeitpunkt steht auf der Kachel.
+
 ## Funktionsweise
 
 ```
@@ -24,6 +28,8 @@ scripts/fetch_weather.py  ── 4 Abrufe ─▶ site/ + data/weather.json ─�
   mit 10 s Pause dazwischen und höchstens einem verzögerten Wiederholversuch bei HTTP 429 – also ca. 16 Anfragen pro Stunde, unabhängig von der Besucherzahl.
 - Besucher laden nur die statische Seite und `data/weather.json` von GitHub Pages;
   die Station wird nie vom Browser aus angefragt. Die Seite lädt die JSON alle 5 Minuten neu.
+- Für neue Funktionen muss ein bereits geöffnetes Browser-Tab neu geladen werden.
+  Versions-URLs verhindern, dass danach alte JavaScript- oder CSS-Dateien verwendet werden.
 - Schlägt ein Abruf fehl (z. B. HTTP 429), bleibt der zuletzt veröffentlichte Stand dieses
   Bereichs erhalten und wird auf der Seite als **veraltet** markiert. Fehlende Werte werden
   nie als 0 angezeigt.
@@ -31,10 +37,11 @@ scripts/fetch_weather.py  ── 4 Abrufe ─▶ site/ + data/weather.json ─�
 
 ## Entwicklung
 
-Nur Python-Standardbibliothek, kein Build-Schritt.
+Python-Standardbibliothek und Node.js für die Tests, kein Build-Schritt für die Website.
 
 ```sh
 python -m unittest discover -s tests          # Parser-Tests mit gespeicherten Originalseiten
+node --test tests/test_charts.js              # Diagramm-Interaktion
 python scripts/fetch_weather.py --out site/data/weather.json   # echte Daten abrufen
 python -m http.server -d site 8000            # Vorschau auf http://localhost:8000
 ```

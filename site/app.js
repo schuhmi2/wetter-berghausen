@@ -59,7 +59,7 @@ function renderCurrent(sec, hist) {
       ${kv("Luftfeuchte", withUnit(useSample && has(s.humidity) ? s.humidity : c.humidity, "%", 0))}
       ${kv("Wind", `${withUnit(useSample && has(s.wind_ms) ? s.wind_ms : c.wind_ms, "m/s")}${has(c.wind_bft) ? ` · ${n(c.wind_bft, 0)} Bft` : ""}`)}
       ${kv("Temp. 20 cm", withUnit(useSample && has(s.temp_20cm) ? s.temp_20cm : c.temp_20cm, "°C"))}
-      ${kv("Bodentemp. 5 cm", withUnit(c.temp_5cm, "°C"))}
+      ${kv(`Bodentemperatur 5 cm (bis ${fmtTime.format(new Date(c.measured_at))} Uhr)`, withUnit(c.temp_5cm, "°C"))}
       ${kv("Blattnässe", withUnit(useSample && has(s.leaf_wetness) ? s.leaf_wetness : c.leaf_wetness, "%", 0))}
       ${kv("Regen letzte Std.", withUnit(c.rain_hour, "mm"))}
       ${kv("Strahlung heute", withUnit(c.radiation, "Wh/m²", 0))}
@@ -157,6 +157,25 @@ function linePath(samples, key, X, Y) {
   return d;
 }
 
+function chartFigure(samples, series, title, unit, sc, description, heading, content) {
+  const chartSeries = series.map(({ key, label, digits }) => ({ key, label, digits }));
+  const points = series.map((se) =>
+    `<circle class="chart-point" r="3" fill="${esc(se.color)}" visibility="hidden"/>`).join("");
+  return `<figure class="chart" data-series="${esc(JSON.stringify(chartSeries))}" data-unit="${esc(unit)}"
+      data-y-min="${sc.y0}" data-y-max="${sc.y1}">
+    <h3>${esc(title)} ${heading}</h3>
+    <svg viewBox="0 0 ${W} ${H}" role="slider" tabindex="0"
+      aria-label="${esc(title)}. ${esc(description)}. Messzeitpunkt mit Pfeiltasten wählen."
+      aria-valuemin="0" aria-valuemax="${samples.length - 1}" aria-valuenow="${samples.length - 1}">
+      ${axes(sc, unit)}${content}
+      <line class="chart-selection" y1="${PAD.t}" y2="${H - PAD.b}" visibility="hidden"/>
+      ${points}
+      <rect class="chart-hit" x="${PAD.l}" y="${PAD.t}" width="${W - PAD.l - PAD.r}" height="${H - PAD.t - PAD.b}"/>
+    </svg>
+    <figcaption class="chart-readout" aria-live="polite"></figcaption>
+  </figure>`;
+}
+
 function lineChart(samples, series, title, unit, opts) {
   const vals = series.flatMap((se) => samples.map((s) => s[se.key]).filter(has));
   if (!vals.length) return "";
@@ -167,10 +186,9 @@ function lineChart(samples, series, title, unit, opts) {
   const legend = series.length > 1 ? series.map((se) => `<span style="color:${se.color}">● ${esc(se.label)}</span>`).join(" ") : "";
   const desc = series.map((se) => {
     const v = samples.map((s) => s[se.key]).filter(has);
-    return `${se.label}: min ${n(Math.min(...v))}, max ${n(Math.max(...v))} ${unit}`;
+    return v.length ? `${se.label}: min ${n(Math.min(...v))}, max ${n(Math.max(...v))} ${unit}` : `${se.label}: keine Werte`;
   }).join("; ");
-  return `<figure class="chart"><h3>${esc(title)} ${legend}</h3>
-    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(title)}, letzte 24 Stunden. ${esc(desc)}">${axes(sc, unit)}${paths}</svg></figure>`;
+  return chartFigure(samples, series, title, unit, sc, desc, legend, paths);
 }
 
 function barChart(samples, key, title, unit, color) {
@@ -183,8 +201,74 @@ function barChart(samples, key, title, unit, color) {
     return `<rect x="${(x - bw / 2).toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${(H - PAD.b - y).toFixed(1)}" fill="${color}"/>`;
   }).join("");
   const sum = vals.reduce((a, b) => a + b, 0);
-  return `<figure class="chart"><h3>${esc(title)} <small>(Σ 24 h: ${withUnit(sum, unit)})</small></h3>
-    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(title)}, letzte 24 Stunden, Summe ${n(sum)} ${unit}">${axes(sc, unit)}${bars}</svg></figure>`;
+  const series = [{ key, label: title, color }];
+  return chartFigure(samples, series, title, unit, sc, `Summe ${n(sum)} ${unit}`,
+    `<small>(Σ 24 h: ${withUnit(sum, unit)})</small>`, bars);
+}
+
+function setupInteractiveCharts(container, samples, intervalMinutes) {
+  const times = samples.map((sample) => new Date(sample.t).getTime());
+  const firstTime = times[0], lastTime = times[times.length - 1];
+  const halfInterval = (intervalMinutes || 5) * 60e3 / 2;
+  for (const figure of container.querySelectorAll(".chart")) {
+    const series = JSON.parse(figure.dataset.series);
+    const unit = figure.dataset.unit;
+    const yMin = Number(figure.dataset.yMin), yMax = Number(figure.dataset.yMax);
+    const svg = figure.querySelector("svg");
+    const selection = figure.querySelector(".chart-selection");
+    const points = figure.querySelectorAll(".chart-point");
+    const readout = figure.querySelector(".chart-readout");
+    let selected = samples.length - 1;
+
+    function show(time, sample) {
+      const x = PAD.l + ((time - firstTime) / Math.max(1, lastTime - firstTime)) * (W - PAD.l - PAD.r);
+      selection.setAttribute("x1", x);
+      selection.setAttribute("x2", x);
+      selection.setAttribute("visibility", "visible");
+      const values = series.map((se, i) => {
+        const value = sample?.[se.key];
+        const visible = has(value);
+        points[i].setAttribute("visibility", visible ? "visible" : "hidden");
+        if (visible) {
+          points[i].setAttribute("cx", x);
+          points[i].setAttribute("cy", H - PAD.b - ((value - yMin) / (yMax - yMin)) * (H - PAD.t - PAD.b));
+        }
+        return `${se.label}: ${visible ? withUnit(value, unit, se.digits ?? 1) : "nicht verfügbar"}`;
+      });
+      const timestamp = fmtDateTime.format(new Date(time));
+      const text = sample ? `${timestamp} · ${values.join(" · ")}` : `${timestamp} · Keine Messung`;
+      readout.textContent = text;
+      svg.setAttribute("aria-valuenow", selected);
+      svg.setAttribute("aria-valuetext", text);
+    }
+
+    svg.addEventListener("click", (event) => {
+      const bounds = svg.getBoundingClientRect();
+      const x = (event.clientX - bounds.left) * W / bounds.width;
+      const fraction = Math.max(0, Math.min(1, (x - PAD.l) / (W - PAD.l - PAD.r)));
+      const time = firstTime + fraction * (lastTime - firstTime);
+      selected = times.reduce((best, candidate, i) =>
+        Math.abs(candidate - time) < Math.abs(times[best] - time) ? i : best, 0);
+      if (Math.abs(times[selected] - time) <= halfInterval) {
+        show(times[selected], samples[selected]);
+      } else {
+        const missingTime = Math.round(time / (halfInterval * 2)) * (halfInterval * 2);
+        show(missingTime, null);
+      }
+    });
+
+    svg.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowLeft" || event.key === "ArrowDown") selected = Math.max(0, selected - 1);
+      else if (event.key === "ArrowRight" || event.key === "ArrowUp") selected = Math.min(samples.length - 1, selected + 1);
+      else if (event.key === "Home") selected = 0;
+      else if (event.key === "End") selected = samples.length - 1;
+      else return;
+      event.preventDefault();
+      show(times[selected], samples[selected]);
+    });
+
+    show(times[selected], samples[selected]);
+  }
 }
 
 function renderHistory(sec) {
@@ -195,10 +279,11 @@ function renderHistory(sec) {
   const c = (v) => css.getPropertyValue(v).trim();
   const rows = s.slice().reverse().map((r) => `<tr><td>${esc(fmtDateTime.format(new Date(r.t)))}</td><td>${n(r.temp_2m)}</td><td>${n(r.temp_20cm)}</td><td>${n(r.humidity, 0)}</td><td>${n(r.wind_ms)}</td><td>${n(r.leaf_wetness, 0)}</td><td>${n(r.rain)}</td></tr>`).join("");
   return `${notice(sec, "5-Minuten-Werte")}
+    <p class="chart-hint">Tippen oder klicken für Messwerte; mit den Pfeiltasten den Zeitpunkt ändern.</p>
     ${lineChart(s, [{ key: "temp_2m", label: "2 m", color: c("--warm") }, { key: "temp_20cm", label: "20 cm", color: c("--cold") }], "Temperatur", "°C", { span: 2 })}
     ${barChart(s, "rain", "Niederschlag", "mm", c("--rain"))}
     ${lineChart(s, [{ key: "wind_ms", label: "Wind", color: "#4a9d6f" }], "Wind", "m/s", { min: 0, span: 2 })}
-    ${lineChart(s, [{ key: "humidity", label: "Luftfeuchte", color: "#8a63c4" }], "Luftfeuchte", "%", { span: 10 })}
+    ${lineChart(s, [{ key: "humidity", label: "Luftfeuchte", color: "#8a63c4", digits: 0 }], "Luftfeuchte", "%", { span: 10 })}
     <details><summary>Tabelle (${s.length} Werte)</summary>
       <div class="tablewrap"><table>
         <thead><tr><th>Zeit</th><th>Temp. 2 m °C</th><th>20 cm °C</th><th>Feuchte %</th><th>Wind m/s</th><th>Blattn. %</th><th>Regen mm</th></tr></thead>
@@ -218,6 +303,10 @@ function render(data) {
   set("rain", renderRain(data.rain));
   set("forecast", renderForecast(data.forecast));
   set("history", renderHistory(data.history));
+  if (data.history?.data?.samples?.length) {
+    setupInteractiveCharts(document.querySelector('[data-section="history"]'),
+      data.history.data.samples, data.history.data.interval_min);
+  }
   updateStatus();
 }
 

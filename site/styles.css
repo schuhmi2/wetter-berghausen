@@ -88,8 +88,14 @@ main { max-width: 960px; margin: 0 auto; padding: 12px; display: grid; gap: 12px
 .chart { margin: 4px 0 14px; }
 .chart h3 { font-size: .95rem; margin: 0 0 4px; }
 .chart svg { width: 100%; height: auto; display: block; }
+.chart svg:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .chart .axis { stroke: var(--line); stroke-width: 1; }
 .chart text { fill: var(--muted); font-size: 10px; }
+.chart-hint { color: var(--muted); font-size: .85rem; margin: 0 0 10px; }
+.chart-selection { stroke: var(--fg); stroke-width: 1; stroke-dasharray: 3 2; pointer-events: none; }
+.chart-point { stroke: var(--card); stroke-width: 1; pointer-events: none; }
+.chart-hit { fill: transparent; cursor: crosshair; }
+.chart-readout { background: var(--bg); border-radius: 6px; padding: 6px 8px; font-size: .85rem; }
 details summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
 .tablewrap { overflow-x: auto; max-height: 420px; overflow-y: auto; }
 table { border-collapse: collapse; width: 100%; font-size: .85rem; font-variant-numeric: tabular-nums; }
