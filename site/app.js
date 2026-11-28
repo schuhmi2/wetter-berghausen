@@ -4,7 +4,7 @@ const DATA_URL = "data/weather.json";
 const TZ = "Europe/Berlin";
 const RELOAD_MS = 5 * 60 * 1000;
 const STALE_DATA_MIN = 45;      // site build older than this -> warn
-const STALE_MEASURE_MIN = 45;   // provider delay plus one collection interval
+const STALE_MEASURE_MIN = 25;   // provider's 20-minute winter cadence plus collection time
 
 const fmtTime = new Intl.DateTimeFormat("de-DE", { timeZone: TZ, hour: "2-digit", minute: "2-digit" });
 const fmtDateTime = new Intl.DateTimeFormat("de-DE", {
@@ -321,6 +321,8 @@ function updateStatus(err) {
   const at = latest && has(latest.temp_2m) && (!c || new Date(latest.t) > new Date(c.measured_at))
     ? latest.t : c?.measured_at;
   if (at) txt += ` · Messung ${fmtTime.format(new Date(at))} (${ago(at)})`;
+  const sourceUpdated = lastData.history?.data?.source_modified;
+  if (sourceUpdated) txt += ` · Stationsseite ${fmtTime.format(new Date(sourceUpdated))}`;
   if (minutesAgo(g) > STALE_DATA_MIN) txt += " – Aktualisierung verzögert";
   if (err) txt += " – Neu laden fehlgeschlagen";
   el.textContent = txt;

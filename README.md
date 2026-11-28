@@ -62,7 +62,9 @@ Manuell aktualisieren: Actions → *Wetterdaten & Pages* → *Run workflow*.
   veröffentlicht. Ein erfolgreicher Abruf garantiert deshalb keine neue Messung. Die 5-Minuten-
   Abfragen sorgen dafür, dass ein veröffentlichter Wert bei einem planmäßigen Lauf zeitnah
   übernommen wird; die Quelle selbst kann im Winter trotzdem bis zu 20 Minuten zwischen
-  Aktualisierungen benötigen. GitHub Actions kann Läufe zusätzlich verzögern.
+  Aktualisierungen benötigen. Ab 25 Minuten Messwertalter wird die Seite deshalb warnen.
+  Der Zeitstempel der Stationsseite wird zusätzlich zum letzten Messzeitpunkt angezeigt.
+  GitHub Actions kann Läufe zusätzlich verzögern.
 - In öffentlichen Repositories deaktiviert GitHub geplante Workflows nach 60 Tagen ohne
   Repository-Aktivität. Dann unter Actions den Workflow wieder aktivieren.
 - Ändert der Anbieter das Seitenformat, schlägt der betroffene Bereich sichtbar fehl;
