@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1d4f7a">
+  <title>Wetter Berghausen</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <h1>Wetter Berghausen</h1>
+    <p class="sub">Station Berghausen (372&nbsp;m) · 56370</p>
+    <p id="status" class="status" role="status" aria-live="polite">Lade Daten …</p>
+  </header>
+
+  <nav class="tabs" aria-label="Bereiche">
+    <a href="#aktuell">Aktuell</a>
+    <a href="#regen">Regen</a>
+    <a href="#vorhersage">Vorhersage</a>
+    <a href="#min5">5-Min</a>
+  </nav>
+
+  <main>
+    <section id="aktuell" class="card" aria-labelledby="h-aktuell">
+      <h2 id="h-aktuell">Aktuell</h2>
+      <div class="body" data-section="current"></div>
+    </section>
+
+    <section id="regen" class="card" aria-labelledby="h-regen">
+      <h2 id="h-regen">Niederschlag</h2>
+      <div class="body" data-section="rain"></div>
+    </section>
+
+    <section id="vorhersage" class="card" aria-labelledby="h-vorhersage">
+      <h2 id="h-vorhersage">Vorhersage</h2>
+      <div class="body" data-section="forecast"></div>
+    </section>
+
+    <section id="min5" class="card" aria-labelledby="h-min5">
+      <h2 id="h-min5">5-Minuten-Werte (24&nbsp;h)</h2>
+      <div class="body" data-section="history"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Daten: <a id="source" href="https://www.wetter.rlp.de/Internet/AM/NotesAM.nsf/cc619a07ed6c4634c1257800003dca56/f9b5d50ea980d26cc1257171002e8a41?OpenDocument&amp;TableRow=2.0" rel="noopener">Agrarmeteorologie Rheinland-Pfalz</a>, Vorhersage mit meteoblue. Alle Angaben ohne Gewähr.</p>
+    <p>Die Daten werden etwa alle 15&nbsp;Minuten zentral abgerufen; diese Seite fragt die Station nie direkt an.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,56 @@
+name: Wetterdaten & Pages
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One run at a time; never cancel a running deployment.
+concurrency:
+  group: weather-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Tests
+        run: python -m unittest discover -s tests
+
+      - id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Stationsdaten abrufen
+        run: |
+          mkdir -p site/data
+          python scripts/fetch_weather.py \
+            --previous "${{ steps.pages.outputs.base_url }}/data/weather.json" \
+            --out site/data/weather.json
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

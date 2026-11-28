@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8"/>
+<meta http-equiv="expires" content="0"/>
+<meta http-equiv="pragma" content="no-cache"/>
+<meta http-equiv="cache-control" content="no-cache"/>
+<title>Wetterdaten Rheinland-Pfalz</title>
+<link rel="stylesheet" type="text/css" href="../css/amstyles.css "/>
+</head>
+<body>
+<div id="page">
+	<div id="header">
+	<form name="frmInput" action="wetter.dd.pl" method="post">
+	<input type="hidden" name="c" value="09"/>
+	<input type="hidden" name="sid" value="023"/>
+	<input type="hidden" name="t" value="1,12,11,50,7,16,21,48,51"/>
+	<table border="0" cellspacing="1" cellpadding="0" rows="4" cols="8" width="100%">
+	<tr>
+		<td colspan="8" nowrap="nowrap"><span class="th2">Tagesmittelwerte des Monats</span></td>
+	</tr>
+	<tr><td colspan="8"><hr/></td></tr>
+	<tr>
+	<td width="5%">Station:</td>
+	<td width="5%" nowrap="nowrap"><b><span class="th3">Berghausen (372 m)</span></b></td>
+	<td width="5%">Jahr:</td>
+	<td width="5%">
+	<select name="y" class="auswahl3" size="1" title="Jahr" onchange="document.frmInput.submit();">
+				<option value="2026" selected>2026</option>
+				<option value="2025">2025</option>
+				<option value="2024">2024</option>
+				<option value="2023">2023</option>
+				<option value="2022">2022</option>
+				<option value="2021">2021</option>
+				<option value="2020">2020</option>
+				<option value="2019">2019</option>
+				<option value="2018">2018</option>
+				<option value="2017">2017</option>
+				<option value="2016">2016</option>
+				<option value="2015">2015</option>
+				<option value="2014">2014</option>
+				<option value="2013">2013</option>
+				<option value="2012">2012</option>
+				<option value="2011">2011</option>
+				<option value="2010">2010</option>
+				<option value="2009">2009</option>
+				<option value="2008">2008</option>
+				<option value="2007">2007</option>
+				<option value="2006">2006</option>
+				<option value="2005">2005</option>
+				<option value="2004">2004</option>
+				<option value="2003">2003</option>
+				<option value="2002">2002</option>
+				<option value="2001">2001</option>
+				<option value="2000">2000</option>
+				<option value="1999">1999</option>
+				<option value="1998">1998</option>
+				<option value="1997">1997</option>
+				<option value="1996">1996</option>
+				<option value="1995">1995</option>
+				<option value="1994">1994</option>
+				<option value="1993">1993</option>
+	</select>
+	</td>
+	<td width="5%">Monat:</td>
+	<td width="5%">
+	<select name="m" class="auswahl3" size="1" title="Monat" onchange="document.frmInput.submit();">
+				<option value="11" selected>11</option>
+				<option value="10">10</option>
+				<option value="09">09</option>
+				<option value="08">08</option>
+				<option value="07">07</option>
+				<option value="06">06</option>
+				<option value="05">05</option>
+				<option value="04">04</option>
+				<option value="03">03</option>
+				<option value="02">02</option>
+				<option value="01">01</option>
+	</select>
+	</td>
+	<td width="5%" nowrap="nowrap"><input type="checkbox" class="checkbox" name="opt" value="1" onclick="document.frmInput.submit();"/> Ersatzwerte markieren
+	</td>
+	<td valign="middle" align="right" nowrap="nowrap">&nbsp;
+	<input type="button" value="Aktualisieren" name="cmdUpdate" title="Aktualisieren..." onclick="document.frmInput.submit();">
+	</td>
+	</tr>
+	<tr><td colspan="8"><hr/></td></tr>
+	</table></form>
+	</div>
+	<div id="content" style="padding-left:4px;padding-right:4px;">
+<table border="0" cellspacing="1" cellpadding="1" cols="11" width="100%" style="background-color:#C0C0C0;">
+	<tr style="background-color:#EAEAEA">
+		<td colspan="11" style="font-weight:bold;padding-top:4px;padding-bottom:4px;color:#000000">Tagesmittelwerte Berghausen (372 m) : Nov 2026</td>
+	</tr>
+	<tr style="background-color:#EAEAEA">
+		<td rowspan="2" style="font-weight:normal;vertical-align:top;text-align:center;" width="20">Datum</td>
+		<td style="font-weight:normal;vertical-align:top;text-align:center;" nowrap="nowrap">Temp. (2 m)<br/><span style="font-weight:normal;">&#216;</span></td>
+		<td style="font-weight:normal;vertical-align:top;text-align:center;" nowrap="nowrap">Wind<br/><span style="font-weight:normal;">&#216;</span></td>
+		<td style="font-weight:normal;vertical-align:top;text-align:center;" nowrap="nowrap">Niederschlag<br/><span style="font-weight:normal;">&#8721;</span></td>
+		<td style="font-weight:normal;vertical-align:top;text-align:center;" nowrap="nowrap">Wasserbilanz<br/><span style="font-weight:normal;">&#8721;</span></td>
+		<td style="font-weight:normal;vertical-align:top;text-align:center;" nowrap="nowrap">Luftfeuchte<br/><span style="font-weight:normal;">&#216;</span></td>
+		<td style="font-weight:normal;vertical-align:top;text-align:center;" nowrap="nowrap">Blattn&#228;sse<br/><span style="font-weight:normal;">&#216;</span></td>
+		<td style="font-weight:normal;vertical-align:top;text-align:center;" nowrap="nowrap">Strahlung<br/><span style="font-weight:normal;">&#8721;</span></td>
+		<td style="font-weight:normal;vertical-align:top;text-align:center;" nowrap="nowrap">Sonnenstunden<br/><span style="font-weight:normal;">&#8721;</span></td>
+		<td style="font-weight:normal;vertical-align:top;text-align:center;" nowrap="nowrap">Vegetationstage<br/><span style="font-weight:normal;">&#8721;</span></td>
+		<td rowspan="2" style="font-weight:normal;vertical-align:top;text-align:center;" width="20">Datum</td>
+	</tr>
+	<tr style="background-color:#EAEAEA">
+		<td align="center" nowrap="nowrap">[°C]</td>
+		<td align="center" nowrap="nowrap">[m/s]</td>
+		<td align="center" nowrap="nowrap">[mm]</td>
+		<td align="center" nowrap="nowrap">[mm]</td>
+		<td align="center" nowrap="nowrap">[%]</td>
+		<td align="center" nowrap="nowrap">[%]</td>
+		<td align="center" nowrap="nowrap">[Wh/m&#178;]</td>
+		<td align="center" nowrap="nowrap">[h]</td>
+		<td align="center" nowrap="nowrap">(T &#216; &#62;= 5 °C)</td>
+	</tr>
+	<tr style="background-color:#EAEAEA">
+		<td>01.11.</td>
+		<td style="background-color:#FFF7DD;text-align:center;">5.7</td>
+		<td style="background-color:#E6FCEF;text-align:center;">1.6</td>
+		<td style="background-color:#EEFFFF;text-align:center;">0.1</td>
+		<td style="background-color:#EEFFFF;text-align:center;">-0.6</td>
+		<td style="background-color:#CCFFCC;text-align:center;">89</td>
+		<td style="background-color:#FEE4FE;text-align:center;">64</td>
+		<td style="background-color:#FFFFCC;text-align:center;">1499</td>
+		<td style="background-color:#FFFFCC;text-align:center;">4</td>
+		<td style="background-color:#FCF8E0;text-align:center;">1</td>
+		<td>01.11.</td>
+	</tr>
+	<tr style="background-color:#EAEAEA">
+		<td>02.11.</td>
+		<td style="background-color:#FFF7DD;text-align:center;">4.8</td>
+		<td style="background-color:#E6FCEF;text-align:center;">1.4</td>
+		<td style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td style="background-color:#EEFFFF;text-align:center;">-0.6</td>
+		<td style="background-color:#CCFFCC;text-align:center;">86</td>
+		<td style="background-color:#FEE4FE;text-align:center;">44</td>
+		<td style="background-color:#FFFFCC;text-align:center;">1697</td>
+		<td style="background-color:#FFFFCC;text-align:center;">5</td>
+		<td style="background-color:#FCF8E0;text-align:center;">0</td>
+		<td>02.11.</td>
+	</tr>
+	<tr style="background-color:#EAEAEA">
+		<td>03.11.</td>
+		<td style="background-color:#FFF7DD;text-align:center;">4.6</td>
+		<td style="background-color:#E6FCEF;text-align:center;">3.3</td>
+		<td style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td style="background-color:#EEFFFF;text-align:center;">-1.1</td>
+		<td style="background-color:#CCFFCC;text-align:center;">71</td>
+		<td style="background-color:#FEE4FE;text-align:center;">13</td>
+		<td style="background-color:#FFFFCC;text-align:center;">786</td>
+		<td style="background-color:#FFFFCC;text-align:center;">1</td>
+		<td style="background-color:#FCF8E0;text-align:center;">0</td>
+		<td>03.11.</td>
+	</tr>
+	<tr style="background-color:#EAEAEA">
+		<td>04.11.</td>
+		<td style="background-color:#FFF7DD;text-align:center;">5.7</td>
+		<td style="background-color:#E6FCEF;text-align:center;">4.6</td>
+		<td style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td style="background-color:#EEFFFF;text-align:center;">-1.2</td>
+		<td style="background-color:#CCFFCC;text-align:center;">76</td>
+		<td style="background-color:#FEE4FE;text-align:center;">15</td>
+		<td style="background-color:#FFFFCC;text-align:center;">1512</td>
+		<td style="background-color:#FFFFCC;text-align:center;">5</td>
+		<td style="background-color:#FCF8E0;text-align:center;">1</td>
+		<td>04.11.</td>
+	</tr>
+	<tr style="background-color:#EAEAEA">
+		<td>05.11.</td>
+		<td style="background-color:#FFF7DD;text-align:center;">5.1</td>
+		<td style="background-color:#E6FCEF;text-align:center;">3.4</td>
+		<td style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td style="background-color:#EEFFFF;text-align:center;">-0.9</td>
+		<td style="background-color:#CCFFCC;text-align:center;">83</td>
+		<td style="background-color:#FEE4FE;text-align:center;">37</td>
+		<td style="background-color:#FFFFCC;text-align:center;">2340</td>
+		<td style="background-color:#FFFFCC;text-align:center;">9</td>
+		<td style="background-color:#FCF8E0;text-align:center;">1</td>
+		<td>05.11.</td>
+	</tr>
+	<tr style="background-color:#EAEAEA">
+		<td>06.11.</td>
+		<td style="background-color:#FFF7DD;text-align:center;">2.9</td>
+		<td style="background-color:#E6FCEF;text-align:center;">1.6</td>
+		<td style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td style="background-color:#EEFFFF;text-align:center;">-0.4</td>
+		<td style="background-color:#CCFFCC;text-align:center;">93</td>
+		<td style="background-color:#FEE4FE;text-align:center;">82</td>
+		<td style="background-color:#FFFFCC;text-align:center;">2157</td>
+		<td style="background-color:#FFFFCC;text-align:center;">8</td>
+		<td style="background-color:#FCF8E0;text-align:center;">0</td>
+		<td>06.11.</td>
+	</tr>
+	<tr style="background-color:#EAEAEA">
+		<td>07.11.</td>
+		<td style="background-color:#FFF7DD;text-align:center;">1.9</td>
+		<td style="background-color:#E6FCEF;text-align:center;">1.8</td>
+		<td style="background-color:#EEFFFF;text-align:center;">0.2</td>
+		<td style="background-color:#EEFFFF;text-align:center;">-0.1</td>
+		<td style="background-color:#CCFFCC;text-align:center;">99</td>
+		<td style="background-color:#FEE4FE;text-align:center;">81</td>
+		<td style="background-color:#FFFFCC;text-align:center;">757</td>
+		<td style="background-color:#FFFFCC;text-align:center;">1</td>
+		<td style="background-color:#FCF8E0;text-align:center;">0</td>
+		<td>07.11.</td>
+	</tr>
+	<tr style="background-color:#EAEAEA">
+		<td>08.11.</td>
+		<td style="background-color:#FFF7DD;text-align:center;">5.4</td>
+		<td style="background-color:#E6FCEF;text-align:center;">1.7</td>
+		<td style="background-color:#EEFFFF;text-align:center;">0.2</td>
+		<td style="background-color:#EEFFFF;text-align:center;">-0.2</td>
+		<td style="background-color:#CCFFCC;text-align:center;">96</td>
+		<td style="background-color:#FEE4FE;text-align:center;">79</td>
+		<td style="background-color:#FFFFCC;text-align:center;">1578</td>
+		<td style="background-color:#FFFFCC;text-align:center;">5</td>
+		<td style="background-color:#FCF8E0;text-align:center;">1</td>
+		<td>08.11.</td>
+	</tr>
+	<tr style="background-color:#EAEAEA">
+		<td>09.11.</td>
+		<td style="background-color:#FFF7DD;text-align:center;">4.6</td>
+		<td style="background-color:#E6FCEF;text-align:center;">1.5</td>
+		<td style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td style="background-color:#EEFFFF;text-align:center;">-0.3</td>
+		<td style="background-color:#CCFFCC;text-align:center;">100</td>
+		<td style="background-color:#FEE4FE;text-align:center;">99</td>
+		<td style="background-color:#FFFFCC;text-align:center;">328</td>
+		<td style="background-color:#FFFFCC;text-align:center;">0</td>
+		<td style="background-color:#FCF8E0;text-align:center;">0</td>
+		<td>09.11.</td>
+	</tr>
+	<tr style="background-color:#EAEAEA">
+		<td>10.11.</td>
+		<td style="background-color:#FFF7DD;text-align:center;">4.3</td>
+		<td style="background-color:#E6FCEF;text-align:center;">2.2</td>
+		<td style="background-color:#EEFFFF;text-align:center;">1.1</td>
+		<td style="background-color:#EEFFFF;text-align:center;">0.9</td>
+		<td style="background-color:#CCFFCC;text-align:center;">96</td>
+		<td style="background-color:#FEE4FE;text-align:center;">85</td>
+		<td style="background-color:#FFFFCC;text-align:center;">1904</td>
+		<td style="background-color:#FFFFCC;text-align:center;">7</td>
+		<td style="background-color:#FCF8E0;text-align:center;">0</td>
+		<td>10.11.</td>
+	</tr>
+	<tr style="background-color:#EAEAEA">
+		<td>11.11.</td>
+		<td style="background-color:#FFF7DD;text-align:center;">6.9</td>
+		<td style="background-color:#E6FCEF;text-align:center;">1.5</td>
+		<td style="background-color:#EEFFFF;text-align:center;">3.5</td>
+		<td style="background-color:#EEFFFF;text-align:center;">3.2</td>
+		<td style="background-color:#CCFFCC;text-align:center;">100</td>
+		<td style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td style="background-color:#FFFFCC;text-align:center;">278</td>
+		<td style="background-color:#FFFFCC;text-align:center;">0</td>
+		<td style="background-color:#FCF8E0;text-align:center;">1</td>
+		<td>11.11.</td>
+	</tr>
+	<tr style="background-color:#EAEAEA">
+		<td>12.11.</td>
+		<td style="background-color:#FFF7DD;text-align:center;">6.2</td>
+		<td style="background-color:#E6FCEF;text-align:center;">3.0</td>
+		<td style="background-color:#EEFFFF;text-align:center;">0.1</td>
+		<td style="background-color:#EEFFFF;text-align:center;">-0.5</td>
+		<td style="background-color:#CCFFCC;text-align:center;">97</td>
+		<td style="background-color:#FEE4FE;text-align:center;">83</td>
+		<td style="background-color:#FFFFCC;text-align:center;">775</td>
+		<td style="background-color:#FFFFCC;text-align:center;">2</td>
+		<td style="background-color:#FCF8E0;text-align:center;">1</td>
+		<td>12.11.</td>
+	</tr>
+	<tr style="background-color:#EAEAEA">
+		<td>13.11.</td>
+		<td style="background-color:#FFF7DD;text-align:center;">3.7</td>
+		<td style="background-color:#E6FCEF;text-align:center;">2.6</td>
+		<td style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td style="background-color:#EEFFFF;text-align:center;">-0.4</td>
+		<td style="background-color:#CCFFCC;text-align:center;">92</td>
+		<td style="background-color:#FEE4FE;text-align:center;">94</td>
+		<td style="background-color:#FFFFCC;text-align:center;">1860</td>
+		<td style="background-color:#FFFFCC;text-align:center;">8</td>
+		<td style="background-color:#FCF8E0;text-align:center;">0</td>
+		<td>13.11.</td>
+	</tr>
+	<tr style="background-color:#EAEAEA">
+		<td>14.11.</td>
+		<td style="background-color:#FFF7DD;text-align:center;">3.5</td>
+		<td style="background-color:#E6FCEF;text-align:center;">1.8</td>
+		<td style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td style="background-color:#EEFFFF;text-align:center;">-0.3</td>
+		<td style="background-color:#CCFFCC;text-align:center;">91</td>
+		<td style="background-color:#FEE4FE;text-align:center;">94</td>
+		<td style="background-color:#FFFFCC;text-align:center;">1848</td>
+		<td style="background-color:#FFFFCC;text-align:center;">8</td>
+		<td style="background-color:#FCF8E0;text-align:center;">0</td>
+		<td>14.11.</td>
+	</tr>
+	<tr style="background-color:#EAEAEA">
+		<td>15.11.</td>
+		<td style="background-color:#FFF7DD;text-align:center;">5.3</td>
+		<td style="background-color:#E6FCEF;text-align:center;">4.3</td>
+		<td style="background-color:#EEFFFF;text-align:center;">1.2</td>
+		<td style="background-color:#EEFFFF;text-align:center;">0.8</td>
+		<td style="background-color:#CCFFCC;text-align:center;">95</td>
+		<td style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td style="background-color:#FFFFCC;text-align:center;">469</td>
+		<td style="background-color:#FFFFCC;text-align:center;">0</td>
+		<td style="background-color:#FCF8E0;text-align:center;">1</td>
+		<td>15.11.</td>
+	</tr>
+	<tr style="background-color:#EAEAEA">
+		<td>16.11.</td>
+		<td style="background-color:#FFF7DD;text-align:center;">8.0</td>
+		<td style="background-color:#E6FCEF;text-align:center;">5.7</td>
+		<td style="background-color:#EEFFFF;text-align:center;">5.8</td>
+		<td style="background-color:#EEFFFF;text-align:center;">4.9</td>
+		<td style="background-color:#CCFFCC;text-align:center;">92</td>
+		<td style="background-color:#FEE4FE;text-align:center;">91</td>
+		<td style="background-color:#FFFFCC;text-align:center;">838</td>
+		<td style="background-color:#FFFFCC;text-align:center;">2</td>
+		<td style="background-color:#FCF8E0;text-align:center;">1</td>
+		<td>16.11.</td>
+	</tr>
+	<tr style="background-color:#EAEAEA">
+		<td>17.11.</td>
+		<td style="background-color:#FFF7DD;text-align:center;">9.3</td>
+		<td style="background-color:#E6FCEF;text-align:center;">5.5</td>
+		<td style="background-color:#EEFFFF;text-align:center;">13.1</td>
+		<td style="background-color:#EEFFFF;text-align:center;">11.9</td>
+		<td style="background-color:#CCFFCC;text-align:center;">90</td>
+		<td style="background-color:#FEE4FE;text-align:center;">70</td>
+		<td style="background-color:#FFFFCC;text-align:center;">536</td>
+		<td style="background-color:#FFFFCC;text-align:center;">1</td>
+		<td style="background-color:#FCF8E0;text-align:center;">1</td>
+		<td>17.11.</td>
+	</tr>
+	<tr style="background-color:#EAEAEA">
+		<td>18.11.</td>
+		<td style="background-color:#FFF7DD;text-align:center;">8.9</td>
+		<td style="background-color:#E6FCEF;text-align:center;">8.4</td>
+		<td style="background-color:#EEFFFF;text-align:center;">5.2</td>
+		<td style="background-color:#EEFFFF;text-align:center;">4.0</td>
+		<td style="background-color:#CCFFCC;text-align:center;">87</td>
+		<td style="background-color:#FEE4FE;text-align:center;">52</td>
+		<td style="background-color:#FFFFCC;text-align:center;">913</td>
+		<td style="background-color:#FFFFCC;text-align:center;">3</td>
+		<td style="background-color:#FCF8E0;text-align:center;">1</td>
+		<td>18.11.</td>
+	</tr>
+	<tr style="background-color:#EAEAEA">
+		<td>19.11.</td>
+		<td style="background-color:#FFF7DD;text-align:center;">8.9</td>
+		<td style="background-color:#E6FCEF;text-align:center;">5.8</td>
+		<td style="background-color:#EEFFFF;text-align:center;">3.4</td>
+		<td style="background-color:#EEFFFF;text-align:center;">2.5</td>
+		<td style="background-color:#CCFFCC;text-align:center;">89</td>
+		<td style="background-color:#FEE4FE;text-align:center;">67</td>
+		<td style="background-color:#FFFFCC;text-align:center;">971</td>
+		<td style="background-color:#FFFFCC;text-align:center;">3</td>
+		<td style="background-color:#FCF8E0;text-align:center;">1</td>
+		<td>19.11.</td>
+	</tr>
+	<tr style="background-color:#EAEAEA">
+		<td>20.11.</td>
+		<td style="background-color:#FFF7DD;text-align:center;">7.2</td>
+		<td style="background-color:#E6FCEF;text-align:center;">4.8</td>
+		<td style="background-color:#EEFFFF;text-align:center;">18.1</td>
+		<td style="background-color:#EEFFFF;text-align:center;">17.6</td>
+		<td style="background-color:#CCFFCC;text-align:center;">95</td>
+		<td style="background-color:#FEE4FE;text-align:center;">85</td>
+		<td style="background-color:#FFFFCC;text-align:center;">330</td>
+		<td style="background-color:#FFFFCC;text-align:center;">0</td>
+		<td style="background-color:#FCF8E0;text-align:center;">1</td>
+		<td>20.11.</td>
+	</tr>
+	<tr style="background-color:#EAEAEA">
+		<td>21.11.</td>
+		<td style="background-color:#FFF7DD;text-align:center;">2.6</td>
+		<td style="background-color:#E6FCEF;text-align:center;">1.8</td>
+		<td style="background-color:#EEFFFF;text-align:center;">0.3</td>
+		<td style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td style="background-color:#CCFFCC;text-align:center;">90</td>
+		<td style="background-color:#FEE4FE;text-align:center;">74</td>
+		<td style="background-color:#FFFFCC;text-align:center;">1342</td>
+		<td style="background-color:#FFFFCC;text-align:center;">6</td>
+		<td style="background-color:#FCF8E0;text-align:center;">0</td>
+		<td>21.11.</td>
+	</tr>
+	<tr style="background-color:#EAEAEA">
+		<td>22.11.</td>
+		<td style="background-color:#FFF7DD;text-align:center;">-1.1</td>
+		<td style="background-color:#E6FCEF;text-align:center;">1.5</td>
+		<td style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td style="background-color:#EEFFFF;text-align:center;">-0.2</td>
+		<td style="background-color:#CCFFCC;text-align:center;">100</td>
+		<td style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td style="background-color:#FFFFCC;text-align:center;">748</td>
+		<td style="background-color:#FFFFCC;text-align:center;">2</td>
+		<td style="background-color:#FCF8E0;text-align:center;">0</td>
+		<td>22.11.</td>
+	</tr>
+	<tr style="background-color:#EAEAEA">
+		<td>23.11.</td>
+		<td style="background-color:#FFF7DD;text-align:center;">-2.6</td>
+		<td style="background-color:#E6FCEF;text-align:center;">1.0</td>
+		<td style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td style="background-color:#CCFFCC;text-align:center;">100</td>
+		<td style="background-color:#FEE4FE;text-align:center;">95</td>
+		<td style="background-color:#FFFFCC;text-align:center;">1527</td>
+		<td style="background-color:#FFFFCC;text-align:center;">7</td>
+		<td style="background-color:#FCF8E0;text-align:center;">0</td>
+		<td>23.11.</td>
+	</tr>
+	<tr style="background-color:#EAEAEA">
+		<td>24.11.</td>
+		<td style="background-color:#FFF7DD;text-align:center;">-3.7</td>
+		<td style="background-color:#E6FCEF;text-align:center;">1.9</td>
+		<td style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td style="background-color:#CCFFCC;text-align:center;">99</td>
+		<td style="background-color:#FEE4FE;text-align:center;">87</td>
+		<td style="background-color:#FFFFCC;text-align:center;">1766</td>
+		<td style="background-color:#FFFFCC;text-align:center;">8</td>
+		<td style="background-color:#FCF8E0;text-align:center;">0</td>
+		<td>24.11.</td>
+	</tr>
+	<tr style="background-color:#EAEAEA">
+		<td>25.11.</td>
+		<td style="background-color:#FFF7DD;text-align:center;">-2.9</td>
+		<td style="background-color:#E6FCEF;text-align:center;">4.0</td>
+		<td style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td style="background-color:#EEFFFF;text-align:center;">-0.1</td>
+		<td style="background-color:#CCFFCC;text-align:center;">94</td>
+		<td style="background-color:#FEE4FE;text-align:center;">79</td>
+		<td style="background-color:#FFFFCC;text-align:center;">1354</td>
+		<td style="background-color:#FFFFCC;text-align:center;">6</td>
+		<td style="background-color:#FCF8E0;text-align:center;">0</td>
+		<td>25.11.</td>
+	</tr>
+	<tr style="background-color:#EAEAEA">
+		<td>26.11.</td>
+		<td style="background-color:#FFF7DD;text-align:center;">-2.4</td>
+		<td style="background-color:#E6FCEF;text-align:center;">3.4</td>
+		<td style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td style="background-color:#EEFFFF;text-align:center;">-0.3</td>
+		<td style="background-color:#CCFFCC;text-align:center;">89</td>
+		<td style="background-color:#FEE4FE;text-align:center;">95</td>
+		<td style="background-color:#FFFFCC;text-align:center;">471</td>
+		<td style="background-color:#FFFFCC;text-align:center;">1</td>
+		<td style="background-color:#FCF8E0;text-align:center;">0</td>
+		<td>26.11.</td>
+	</tr>
+	<tr style="background-color:#EAEAEA">
+		<td>27.11.</td>
+		<td style="background-color:#FFF7DD;text-align:center;">-3.2</td>
+		<td style="background-color:#E6FCEF;text-align:center;">2.1</td>
+		<td style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td style="background-color:#EEFFFF;text-align:center;">-0.4</td>
+		<td style="background-color:#CCFFCC;text-align:center;">87</td>
+		<td style="background-color:#FEE4FE;text-align:center;">96</td>
+		<td style="background-color:#FFFFCC;text-align:center;">730</td>
+		<td style="background-color:#FFFFCC;text-align:center;">2</td>
+		<td style="background-color:#FCF8E0;text-align:center;">0</td>
+		<td>27.11.</td>
+	</tr>
+	<tr style="background-color:#EAEAEA">
+		<td rowspan="2" style="font-weight:normal;vertical-align:bottom;text-align:center;">&#160;</td>
+		<td style="font-weight:normal;vertical-align:top;text-align:center;" nowrap="nowrap">Temp. (2 m)<br/><span style="font-weight:normal;">&#216;</span></td>
+		<td style="font-weight:normal;vertical-align:top;text-align:center;" nowrap="nowrap">Wind<br/><span style="font-weight:normal;">&#216;</span></td>
+		<td style="font-weight:normal;vertical-align:top;text-align:center;" nowrap="nowrap">Niederschlag<br/><span style="font-weight:normal;">&#8721;</span></td>
+		<td style="font-weight:normal;vertical-align:top;text-align:center;" nowrap="nowrap">Wasserbilanz<br/><span style="font-weight:normal;">&#8721;</span></td>
+		<td style="font-weight:normal;vertical-align:top;text-align:center;" nowrap="nowrap">Luftfeuchte<br/><span style="font-weight:normal;">&#216;</span></td>
+		<td style="font-weight:normal;vertical-align:top;text-align:center;" nowrap="nowrap">Blattn&#228;sse<br/><span style="font-weight:normal;">&#216;</span></td>
+		<td style="font-weight:normal;vertical-align:top;text-align:center;" nowrap="nowrap">Strahlung<br/><span style="font-weight:normal;">&#8721;</span></td>
+		<td style="font-weight:normal;vertical-align:top;text-align:center;" nowrap="nowrap">Sonnenstunden<br/><span style="font-weight:normal;">&#8721;</span></td>
+		<td style="font-weight:normal;vertical-align:top;text-align:center;" nowrap="nowrap">Vegetationstage<br/><span style="font-weight:normal;">&#8721;</span></td>
+		<td rowspan="2" style="font-weight:normal;vertical-align:bottom;text-align:center;">&#160;</td>
+	</tr>
+	<tr style="background-color:#EAEAEA">
+		<td align="center" nowrap="nowrap">[°C]</td>
+		<td align="center" nowrap="nowrap">[m/s]</td>
+		<td align="center" nowrap="nowrap">[mm]</td>
+		<td align="center" nowrap="nowrap">[mm]</td>
+		<td align="center" nowrap="nowrap">[%]</td>
+		<td align="center" nowrap="nowrap">[%]</td>
+		<td align="center" nowrap="nowrap">[Wh/m&#178;]</td>
+		<td align="center" nowrap="nowrap">[h]</td>
+		<td align="center" nowrap="nowrap">(T &#216; &#62;= 5 °C)</td>
+	</tr>
+	<tr style="background-color:#EAEAEA">
+		<td colspan="11" style="background-color:#FFFFFF;font-size:2px;">&#160;</td>
+	</tr>
+	<tr style="background-color:#EAEAEA">
+		<td>&#216;</td>
+		<td style="background-color:#FFF7DD;text-align:center;">3.7</td>
+		<td style="background-color:#E6FCEF;text-align:center;">3.0</td>
+		<td style="background-color:#EEFFFF;text-align:center;">-</td>
+		<td style="background-color:#EEFFFF;text-align:center;">-</td>
+		<td style="background-color:#CCFFCC;text-align:center;">91</td>
+		<td style="background-color:#FEE4FE;text-align:center;">76</td>
+		<td style="background-color:#FFFFCC;text-align:center;">-</td>
+		<td style="background-color:#FFFFCC;text-align:center;">-</td>
+		<td style="background-color:#FCF8E0;text-align:center;">-</td>
+		<td>&#216;</td>
+	</tr>
+	<tr style="background-color:#EAEAEA">
+		<td>Min.</td>
+		<td style="background-color:#FFF7DD;text-align:center;">-3.7</td>
+		<td style="background-color:#E6FCEF;text-align:center;">-</td>
+		<td style="background-color:#EEFFFF;text-align:center;">-</td>
+		<td style="background-color:#EEFFFF;text-align:center;">-</td>
+		<td style="background-color:#CCFFCC;text-align:center;">-</td>
+		<td style="background-color:#FEE4FE;text-align:center;">-</td>
+		<td style="background-color:#FFFFCC;text-align:center;">-</td>
+		<td style="background-color:#FFFFCC;text-align:center;">-</td>
+		<td style="background-color:#FCF8E0;text-align:center;">-</td>
+		<td>Min.</td>
+	</tr>
+	<tr style="background-color:#EAEAEA">
+		<td>Max.</td>
+		<td style="background-color:#FFF7DD;text-align:center;">9.3</td>
+		<td style="background-color:#E6FCEF;text-align:center;">-</td>
+		<td style="background-color:#EEFFFF;text-align:center;">-</td>
+		<td style="background-color:#EEFFFF;text-align:center;">-</td>
+		<td style="background-color:#CCFFCC;text-align:center;">-</td>
+		<td style="background-color:#FEE4FE;text-align:center;">-</td>
+		<td style="background-color:#FFFFCC;text-align:center;">-</td>
+		<td style="background-color:#FFFFCC;text-align:center;">-</td>
+		<td style="background-color:#FCF8E0;text-align:center;">-</td>
+		<td>Max.</td>
+	</tr>
+	<tr style="background-color:#EAEAEA">
+		<td>&#8721;</td>
+		<td style="background-color:#FFF7DD;text-align:center;">-</td>
+		<td style="background-color:#E6FCEF;text-align:center;">-</td>
+		<td style="background-color:#EEFFFF;text-align:center;">52.3</td>
+		<td style="background-color:#EEFFFF;text-align:center;">38.2</td>
+		<td style="background-color:#CCFFCC;text-align:center;">-</td>
+		<td style="background-color:#FEE4FE;text-align:center;">-</td>
+		<td style="background-color:#FFFFCC;text-align:center;">31314</td>
+		<td style="background-color:#FFFFCC;text-align:center;">104</td>
+		<td style="background-color:#FCF8E0;text-align:center;">12</td>
+		<td>&#8721;</td>
+	</tr>
+	<tr style="background-color:#FFFFFF">
+		<td colspan="11" style="background-color:#FFFFFF;">
+		<table border="0" cellspacing="1" cellpadding="1" cols="2" width="100%" style="background-color:#FFFFFF">
+			<tr style="background-color:#FFFFFF">
+				<td style="background-color:#FFFFFF;text-align:left;height:24px;vertical-align:top" nowrap="nowrap">&#160;</td>
+				<td style="background-color:#FFFFFF;text-align:right;height:24px;vertical-align:top" nowrap="nowrap">Quelle: Agrarmeteorologie Rheinland-Pfalz, alle Angaben ohne Gew&#228;hr!<br/>Zuletzt ge&#228;ndert: 28.11.26 - 03:47 Uhr</td>
+			</tr>
+		</table>		</td>
+	</tr>
+</table>
+<div><span style="font-size:4pt;">&#160;</span></div>
+	</div>
+</div>
+</body>
+</html>

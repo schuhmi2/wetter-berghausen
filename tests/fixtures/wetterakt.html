@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+<meta http-equiv="Expires" content="0"/>
+<meta http-equiv="Pragma" content="no-cache"/>
+<meta http-equiv="Cache-Control" content="no-cache"/>
+<title>Stundenmittelwerte für Berghausen (372 m) - Rheinland-Pfalz</title>
+<link rel="stylesheet" type="text/css" href="../css/amstyles.css"/>
+<script type="text/javascript" src="../js/wetterakt.js"></script>
+<link rel="stylesheet" href="../css/flora.slider.css" type="text/css" media="screen" title="Flora (Default)">
+<script type="text/javascript" src="../js/jquery-1.2.6.js"></script>
+<script type="text/javascript" src="../js/ui.core.js"></script>
+<script type="text/javascript" src="../js/ui.slider.js"></script>
+<script type="text/javascript">
+<!--
+var aDates = new Array('25.11.2026 - 19 Uhr','25.11.2026 - 20 Uhr','25.11.2026 - 21 Uhr','25.11.2026 - 22 Uhr','25.11.2026 - 23 Uhr','26.11.2026 - 00 Uhr','26.11.2026 - 01 Uhr','26.11.2026 - 02 Uhr','26.11.2026 - 03 Uhr','26.11.2026 - 04 Uhr','26.11.2026 - 05 Uhr','26.11.2026 - 06 Uhr','26.11.2026 - 07 Uhr','26.11.2026 - 08 Uhr','26.11.2026 - 09 Uhr','26.11.2026 - 10 Uhr','26.11.2026 - 11 Uhr','26.11.2026 - 12 Uhr','26.11.2026 - 13 Uhr','26.11.2026 - 14 Uhr','26.11.2026 - 15 Uhr','26.11.2026 - 16 Uhr','26.11.2026 - 17 Uhr','26.11.2026 - 18 Uhr','26.11.2026 - 19 Uhr','26.11.2026 - 20 Uhr','26.11.2026 - 21 Uhr','26.11.2026 - 22 Uhr','26.11.2026 - 23 Uhr','27.11.2026 - 00 Uhr','27.11.2026 - 01 Uhr','27.11.2026 - 02 Uhr','27.11.2026 - 03 Uhr','27.11.2026 - 04 Uhr','27.11.2026 - 05 Uhr','27.11.2026 - 06 Uhr','27.11.2026 - 07 Uhr','27.11.2026 - 08 Uhr','27.11.2026 - 09 Uhr','27.11.2026 - 10 Uhr','27.11.2026 - 11 Uhr','27.11.2026 - 12 Uhr','27.11.2026 - 13 Uhr','27.11.2026 - 14 Uhr','27.11.2026 - 15 Uhr','27.11.2026 - 16 Uhr','27.11.2026 - 17 Uhr','27.11.2026 - 18 Uhr','27.11.2026 - 19 Uhr','27.11.2026 - 20 Uhr','27.11.2026 - 21 Uhr','27.11.2026 - 22 Uhr','27.11.2026 - 23 Uhr','28.11.2026 - 00 Uhr','28.11.2026 - 01 Uhr','28.11.2026 - 02 Uhr','28.11.2026 - 03 Uhr','28.11.2026 - 04 Uhr','28.11.2026 - 05 Uhr','28.11.2026 - 06 Uhr','28.11.2026 - 07 Uhr','28.11.2026 - 08 Uhr','28.11.2026 - 09 Uhr','28.11.2026 - 10 Uhr','28.11.2026 - 11 Uhr','28.11.2026 - 12 Uhr','28.11.2026 - 13 Uhr','28.11.2026 - 14 Uhr','28.11.2026 - 15 Uhr','28.11.2026 - 16 Uhr','28.11.2026 - 17 Uhr','28.11.2026 - 18 Uhr');
+
+function myHighLight(state){
+	if (state){
+		$("div#slview").css("border","1px solid red");
+	}
+	else{
+		$("div#slview").css("border","none");
+	}
+
+}
+
+function myViewSliderPos(obj){
+	var sTime = aDates[obj.value-1];
+	$("span#dt1").html(sTime);
+}
+
+function myUpdateView(obj){
+	var sp = obj.value;
+	document.frmInput.sp.value = String(sp);
+	document.frmInput.submit();
+}
+
+function myIncrPos(){
+	$("#sl").slider("moveTo","+=1");
+}
+
+function myDecrPos(){
+	$("#sl").slider("moveTo","-=1");
+}
+
+$(document).ready(function(){
+	//...Slider init: startValue, min, max und steps müssen dynamisch eingestellt werden
+	$("#sl").slider({startValue:72, min:1, max:72,  slide:function(e,ui){myViewSliderPos(ui)}, change:function(e,ui){myUpdateView(ui)}});
+
+});
+
+-->
+</script>
+</head>
+<body>
+<div id="page">
+<div id="content">
+<form name="frmInput" action="wetterakt.pl" method="post">
+	<input type="hidden" name="c" value="09"/>
+	<input type="hidden" name="sid" value="023"/>
+	<input type="hidden" name="tid" value="1,4,99,5,8,9,99,10,11,99,15,16,99,17,18,99,21,23"/>
+	<input type="hidden" name="ts" value="8"/>
+	<input type="hidden" name="sp" value="72"/>
+</form>
+<div style="border-top-style:solid;border-left-style:solid;border-right-style:solid;border-width:1px; border-color:#C0C0C0"><table border="0" cellspacing="0" cellpadding="1" cols="5" width="100%" style="background-color:#C0C0C0;">
+	<tr style="background-color:#EAEAEA">
+		<td colspan="5" style="font-weight:bold;padding-top:4px;padding-bottom:4px;color:#000000;white-space:nowrap;">Stundenmittelwerte für <span class="th3">Berghausen (372 m)</span> - Rheinland-Pfalz</td>
+	</tr>
+	<tr style="background-color:#EAEAEA">
+		<td nowrap="nowrap" style="font-weight:bold;width:10%;"><div id="slview" style="padding:0px;">Zeitraum bis: <span id="dt1" class="th3">28.11.2026 - 18 Uhr</span>&nbsp;&nbsp;<span style="font-weight:normal">(<a class="small" href="https://www.wetter.rlp.de/internet/global/themen.nsf/fbd6a07485a70ac7c1256f5c003750ed/ba8a7158f9359871c1256f5500326f81?OpenDocument" title="Informationen zur Zeitzone...">MEZ</a>)</span></div></td>
+		<td align="right" style="padding-right:0px;width:2%"><a href="javascript:myDecrPos();" title="1 Stunde zurück..."><img src="../img/slider/minus.png" border="0"/></td>
+		<td width="220px;" style="padding:0px;"><div id="sl" class="ui-slider" style="margin:8px;"><div class="ui-slider-handle" title="Zeitraum wählen..." onmousedown="myHighLight(true)" onmouseup="myHighLight(false)"></div></div></td>
+		<td style="padding-left:0px;width:2%"><a href="javascript:myIncrPos();" title="1 Stunde vor..."><img src="../img/slider/plus.png" border="none"/></a></td>
+		<td>&nbsp;</td>
+	</tr>
+</table></div>
+<table border="0" cellspacing="1" cellpadding="1" cols="9" width="100%" style="background-color:#C0C0C0;">
+	<tr style="background-color:#EAEAEA">
+		<td style="font-weight:bold;vertical-align:middle;text-align:left;padding-top:4px;padding-bottom:4px;" width="10%">&nbsp;</td>
+		<td style="font-weight:bold;text-align:center;background-color:#EEFFFF;" nowrap="nowrap">Sa, 28.11.<br>11 Uhr</td>
+		<td style="font-weight:bold;text-align:center;background-color:#EEFFFF;" nowrap="nowrap">Sa, 28.11.<br>12 Uhr</td>
+		<td style="font-weight:bold;text-align:center;background-color:#EEFFFF;" nowrap="nowrap">Sa, 28.11.<br>13 Uhr</td>
+		<td style="font-weight:bold;text-align:center;background-color:#EEFFFF;" nowrap="nowrap">Sa, 28.11.<br>14 Uhr</td>
+		<td style="font-weight:bold;text-align:center;background-color:#EEFFFF;" nowrap="nowrap">Sa, 28.11.<br>15 Uhr</td>
+		<td style="font-weight:bold;text-align:center;background-color:#EEFFFF;" nowrap="nowrap">Sa, 28.11.<br>16 Uhr</td>
+		<td style="font-weight:bold;text-align:center;background-color:#EEFFFF;" nowrap="nowrap">Sa, 28.11.<br>17 Uhr</td>
+		<td style="font-weight:bold;text-align:center;background-color:#EEFFFF;" nowrap="nowrap">Sa, 28.11.<br>18 Uhr</td>
+	</tr>
+	<tr style="background-color:#EAEAEA">
+		<td style="font-weight:normal;text-align:left;" nowrap="nowrap">Temperatur 2 m</td>
+		<td class="view" nowrap="nowrap"><div class="val">-0.8</div><div class="unit">°C</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">-0.3</div><div class="unit">°C</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">0.0</div><div class="unit">°C</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">0.3</div><div class="unit">°C</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">0.1</div><div class="unit">°C</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">0.2</div><div class="unit">°C</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">-0.3</div><div class="unit">°C</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">-0.8</div><div class="unit">°C</div></td>
+	</tr>
+	<tr style="background-color:#EAEAEA">
+		<td style="font-weight:normal;text-align:left;" nowrap="nowrap">Gefühlte Temperatur</td>
+		<td class="view" nowrap="nowrap"><div class="val">-3</div><div class="unit">°C</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">-4</div><div class="unit">°C</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">-4</div><div class="unit">°C</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">-3</div><div class="unit">°C</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">-4</div><div class="unit">°C</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">-3</div><div class="unit">°C</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">-3</div><div class="unit">°C</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">-5</div><div class="unit">°C</div></td>
+	</tr>
+	<tr style="background-color:#EAEAEA">
+		<td colspan="9" style="font-weight:normal;text-align:right;font-size:4pt;background-color:#EAEAEA" nowrap="nowrap">&nbsp;</td>
+	</tr>
+	<tr style="background-color:#EAEAEA">
+		<td style="font-weight:normal;text-align:left;" nowrap="nowrap">Temperatur 20 cm</td>
+		<td class="view" nowrap="nowrap"><div class="val">-0.6</div><div class="unit">°C</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">-0.1</div><div class="unit">°C</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">0.2</div><div class="unit">°C</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">0.5</div><div class="unit">°C</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">0.1</div><div class="unit">°C</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">0.0</div><div class="unit">°C</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">-1.0</div><div class="unit">°C</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">-1.6</div><div class="unit">°C</div></td>
+	</tr>
+	<tr style="background-color:#EAEAEA">
+		<td style="font-weight:normal;text-align:left;" nowrap="nowrap">Bodentemp. 5 cm</td>
+		<td class="view" nowrap="nowrap"><div class="val">1.0</div><div class="unit">°C</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">1.0</div><div class="unit">°C</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">1.0</div><div class="unit">°C</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">1.0</div><div class="unit">°C</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">1.0</div><div class="unit">°C</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">1.0</div><div class="unit">°C</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">1.0</div><div class="unit">°C</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">1.0</div><div class="unit">°C</div></td>
+	</tr>
+	<tr style="background-color:#EAEAEA">
+		<td style="font-weight:normal;text-align:left;" nowrap="nowrap">Bodentemp. 20 cm</td>
+		<td class="view" nowrap="nowrap"><div class="val">2.6</div><div class="unit">°C</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">2.5</div><div class="unit">°C</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">2.5</div><div class="unit">°C</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">2.5</div><div class="unit">°C</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">2.5</div><div class="unit">°C</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">2.5</div><div class="unit">°C</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">2.5</div><div class="unit">°C</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">2.5</div><div class="unit">°C</div></td>
+	</tr>
+	<tr style="background-color:#EAEAEA">
+		<td colspan="9" style="font-weight:normal;text-align:right;font-size:4pt;background-color:#EAEAEA" nowrap="nowrap">&nbsp;</td>
+	</tr>
+	<tr style="background-color:#EAEAEA">
+		<td style="font-weight:normal;text-align:left;" nowrap="nowrap">Niederschlag</td>
+		<td class="view" nowrap="nowrap"><div class="val">0.0</div><div class="unit">mm</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">0.0</div><div class="unit">mm</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">0.0</div><div class="unit">mm</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">0.0</div><div class="unit">mm</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">0.0</div><div class="unit">mm</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">0.0</div><div class="unit">mm</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">0.0</div><div class="unit">mm</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">0.0</div><div class="unit">mm</div></td>
+	</tr>
+	<tr style="background-color:#EAEAEA">
+		<td style="font-weight:normal;text-align:left;" nowrap="nowrap">Niederschlag (&#8721; ab 0 Uhr)</td>
+		<td class="view" nowrap="nowrap"><div class="val">0.0</div><div class="unit">mm</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">0.0</div><div class="unit">mm</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">0.0</div><div class="unit">mm</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">0.0</div><div class="unit">mm</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">0.0</div><div class="unit">mm</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">0.0</div><div class="unit">mm</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">0.0</div><div class="unit">mm</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">0.0</div><div class="unit">mm</div></td>
+	</tr>
+	<tr style="background-color:#EAEAEA">
+		<td colspan="9" style="font-weight:normal;text-align:right;font-size:4pt;background-color:#EAEAEA" nowrap="nowrap">&nbsp;</td>
+	</tr>
+	<tr style="background-color:#EAEAEA">
+		<td style="font-weight:normal;text-align:left;" nowrap="nowrap">Blattnässe</td>
+		<td class="view" nowrap="nowrap"><div class="val">100.0</div><div class="unit">%</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">100.0</div><div class="unit">%</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">100.0</div><div class="unit">%</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">99.9</div><div class="unit">%</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">99.1</div><div class="unit">%</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">98.8</div><div class="unit">%</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">100.0</div><div class="unit">%</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">100.0</div><div class="unit">%</div></td>
+	</tr>
+	<tr style="background-color:#EAEAEA">
+		<td style="font-weight:normal;text-align:left;" nowrap="nowrap">Rel. Luftfeuchte</td>
+		<td class="view" nowrap="nowrap"><div class="val">91.4</div><div class="unit">%</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">89.3</div><div class="unit">%</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">88.3</div><div class="unit">%</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">86.2</div><div class="unit">%</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">84.2</div><div class="unit">%</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">83.5</div><div class="unit">%</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">85.1</div><div class="unit">%</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">86.4</div><div class="unit">%</div></td>
+	</tr>
+	<tr style="background-color:#EAEAEA">
+		<td colspan="9" style="font-weight:normal;text-align:right;font-size:4pt;background-color:#EAEAEA" nowrap="nowrap">&nbsp;</td>
+	</tr>
+	<tr style="background-color:#EAEAEA">
+		<td style="font-weight:normal;text-align:left;" nowrap="nowrap">Windstärke</td>
+		<td class="view" nowrap="nowrap"><div class="val">2</div><div class="unit">bft</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">3</div><div class="unit">bft</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">3</div><div class="unit">bft</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">2</div><div class="unit">bft</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">3</div><div class="unit">bft</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">2</div><div class="unit">bft</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">2</div><div class="unit">bft</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">2</div><div class="unit">bft</div></td>
+	</tr>
+	<tr style="background-color:#EAEAEA">
+		<td style="font-weight:normal;text-align:left;" nowrap="nowrap">Windgeschwindigkeit<br/><input type="radio" name="wopt1"  value="1" checked="checked" onclick="myRefreshView(this,1)"/> m/s <input type="radio" name="wopt1"  value="2" onclick="myRefreshView(this,1)"/> km/h</td>
+		<td class="view" nowrap="nowrap"><div class="val"><span id="wsp11">2</span><span id="defwsp11" style="display:none;">2</span></div><div class="unit"><span id="wunit11">m/s</span></div></td>
+		<td class="view" nowrap="nowrap"><div class="val"><span id="wsp12">3.7</span><span id="defwsp12" style="display:none;">3.7</span></div><div class="unit"><span id="wunit12">m/s</span></div></td>
+		<td class="view" nowrap="nowrap"><div class="val"><span id="wsp13">3.7</span><span id="defwsp13" style="display:none;">3.7</span></div><div class="unit"><span id="wunit13">m/s</span></div></td>
+		<td class="view" nowrap="nowrap"><div class="val"><span id="wsp14">3</span><span id="defwsp14" style="display:none;">3</span></div><div class="unit"><span id="wunit14">m/s</span></div></td>
+		<td class="view" nowrap="nowrap"><div class="val"><span id="wsp15">3.4</span><span id="defwsp15" style="display:none;">3.4</span></div><div class="unit"><span id="wunit15">m/s</span></div></td>
+		<td class="view" nowrap="nowrap"><div class="val"><span id="wsp16">2.7</span><span id="defwsp16" style="display:none;">2.7</span></div><div class="unit"><span id="wunit16">m/s</span></div></td>
+		<td class="view" nowrap="nowrap"><div class="val"><span id="wsp17">1.9</span><span id="defwsp17" style="display:none;">1.9</span></div><div class="unit"><span id="wunit17">m/s</span></div></td>
+		<td class="view" nowrap="nowrap"><div class="val"><span id="wsp18">3.1</span><span id="defwsp18" style="display:none;">3.1</span></div><div class="unit"><span id="wunit18">m/s</span></div></td>
+	</tr>
+	<tr style="background-color:#EAEAEA">
+		<td colspan="9" style="font-weight:normal;text-align:right;font-size:4pt;background-color:#EAEAEA" nowrap="nowrap">&nbsp;</td>
+	</tr>
+	<tr style="background-color:#EAEAEA">
+		<td style="font-weight:normal;text-align:left;" nowrap="nowrap">Globalstrahlung</td>
+		<td class="view" nowrap="nowrap"><div class="val">149.4</div><div class="unit">Wh/m&#178;</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">146.0</div><div class="unit">Wh/m&#178;</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">100.9</div><div class="unit">Wh/m&#178;</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">104.4</div><div class="unit">Wh/m&#178;</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">96.5</div><div class="unit">Wh/m&#178;</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">80.2</div><div class="unit">Wh/m&#178;</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">0.0</div><div class="unit">Wh/m&#178;</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">0.0</div><div class="unit">Wh/m&#178;</div></td>
+	</tr>
+	<tr style="background-color:#EAEAEA">
+		<td style="font-weight:normal;text-align:left;" nowrap="nowrap">Globalstrahlung (&#8721; ab 0 Uhr)</td>
+		<td class="view" nowrap="nowrap"><div class="val">297.1</div><div class="unit">Wh/m&#178;</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">443.1</div><div class="unit">Wh/m&#178;</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">544.0</div><div class="unit">Wh/m&#178;</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">648.4</div><div class="unit">Wh/m&#178;</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">744.9</div><div class="unit">Wh/m&#178;</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">825.1</div><div class="unit">Wh/m&#178;</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">825.1</div><div class="unit">Wh/m&#178;</div></td>
+		<td class="view" nowrap="nowrap"><div class="val">825.1</div><div class="unit">Wh/m&#178;</div></td>
+	</tr>
+	<tr style="background-color:#EAEAEA">
+		<td colspan="9" style="font-weight:normal;text-align:right;font-size:8pt" nowrap="nowrap"><br/>Agrarmeteorologie Rheinland-Pfalz, alle Angaben ohne Gewähr!<br/>Zuletzt geändert: 28.11.26 - 18:49 Uhr</td>
+	</tr>
+</table>
+</div>
+</div>
+</body>
+</html>

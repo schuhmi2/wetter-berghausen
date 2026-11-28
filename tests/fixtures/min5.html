@@ -1,0 +1,3319 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8"/>
+<meta http-equiv="expires" content="0"/>
+<meta http-equiv="pragma" content="no-cache"/>
+<meta http-equiv="cache-control" content="no-cache"/>
+<title>Wetterdaten Rheinland-Pfalz</title>
+<link rel="stylesheet" type="text/css" href="../css/amstyles.css"/>
+ <style>
+	
+	table {
+		font-family: inherit;
+		font-size: inherit;
+	}
+
+	th.amth2 {
+		font-weight:normal;
+		border-width:1px;
+		border-style:solid;
+		border-color:#CCCCCC;
+		padding:2px 4px 2px 4px;
+		background-color:#EAEAEA;
+	}
+  
+	.tableFixHead {
+		overflow-y: auto;
+		height: 800px;
+  }
+	
+  .tableFixHead thead th {
+		position: -webkit-sticky; /* Safari */
+		position: sticky;
+		top: 0;
+  }
+
+  .tableFixHead th {
+    box-shadow:  -1px 0px #CCC;
+  }
+	
+</style>
+</head>
+<body>
+<div id="page">
+<div id="header">
+	<form name="frmInput" action="wetter.min5.pl" method="post">
+	<input type="hidden" name="c" value="09"/>
+	<input type="hidden" name="sid" value="023"/>
+	<input type="hidden" name="hh" value="24"/>
+	<input type="hidden" name="t" value="1,2,6,9,7,8"/>
+	<table border="0" cellspacing="1" cellpadding="0" rows="4" cols="3" width="100%">
+	<tr>
+		<td colspan="3" nowrap="nowrap"><span class="th2">Aktuelle 5-Minuten-Werte...</span></td>
+	</tr>
+	<tr><td colspan="3"><hr/></td></tr>
+	<tr>
+		<td width="5%">Station:</td>
+		<td width="5%" style="color:#871D33;font-weight:bold;" nowrap="nowrap">Berghausen (372 m)</td>
+		<td valign="middle" align="right" nowrap="nowrap">
+			&nbsp;<input type="button" value="Aktualisieren" name="cmdUpdate" title="Aktualisieren..." onclick="document.frmInput.submit();">
+		</td>
+	</tr>
+	<tr><td colspan="3"><hr/></td></tr>
+	</table>
+	</form>
+</div>
+<div id="content" style="padding-left:4px;padding-right:4px;">
+<div class="tableFixHead">
+<table class="am" cellspacing="0" cellpadding="1" cols="9" width="100%">
+<thead>
+<tr>
+		<th class="amth2" style="vertical-align:top;text-align:center;" width="20">Datum</th>
+		<th class="amth2" style="vertical-align:top;text-align:center;" width="20">Zeit<br/>(MEZ)</th>
+		<th class="amth2" style="vertical-align:top;text-align:center;" nowrap="nowrap">Temp.</br>(2 m)</br></br>[°C]</th>
+		<th class="amth2" style="vertical-align:top;text-align:center;" nowrap="nowrap">Temp.</br>(20 cm)</br></br>[°C]</th>
+		<th class="amth2" style="vertical-align:top;text-align:center;" nowrap="nowrap">Luftfeuchte</br></br></br>[%]</th>
+		<th class="amth2" style="vertical-align:top;text-align:center;" nowrap="nowrap">Wind</br></br></br>[m/s]</th>
+		<th class="amth2" style="vertical-align:top;text-align:center;" nowrap="nowrap">Blattnässe</br></br></br>[%]</th>
+		<th class="amth2" style="vertical-align:top;text-align:center;" nowrap="nowrap">Nieder-<br/>schlag</br></br>[mm]</th>
+		<th class="amth2" style="vertical-align:top;text-align:center;" width="20">Zeit<br/>(MEZ)</th>
+	</tr>
+</thead>
+<tbody>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF;font-weight:bold">28.11.2026</td>
+		<td class="amth2">18:40</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-1.2</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-2.0</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">88</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.7</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">18:40</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">18:35</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-1.2</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-2.0</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">87</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.7</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">18:35</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">18:30</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-1.1</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-1.9</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">87</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.5</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">18:30</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">18:25</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-1.1</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-1.8</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">87</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">3.0</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">18:25</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">18:20</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-1.0</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-1.8</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">87</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">4.2</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">18:20</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">18:15</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-1.1</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-1.9</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">87</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">3.8</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">18:15</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">18:10</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-1.1</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-1.8</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">87</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">4.2</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">18:10</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">18:05</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-1.0</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-1.8</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">87</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">4.0</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">18:05</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">18:00</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-1.0</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-1.7</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">87</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">3.6</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">18:00</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">17:55</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.9</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-1.7</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">87</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">3.9</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">17:55</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">17:50</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.9</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-1.7</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">86</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">3.4</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">17:50</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">17:45</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.8</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-1.5</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">86</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">3.7</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">17:45</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">17:40</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.8</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-1.5</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">86</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">3.5</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">17:40</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">17:35</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.7</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-1.4</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">86</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">4.0</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">17:35</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">17:30</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.8</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-1.5</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">87</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">3.3</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">17:30</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">17:25</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.8</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-1.7</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">86</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.4</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">17:25</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">17:20</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.7</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-1.5</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">87</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.8</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">17:20</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">17:15</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.7</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-1.5</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">87</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.5</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">17:15</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">17:10</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.7</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-1.5</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">87</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.2</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">17:10</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">17:05</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.7</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-1.6</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">86</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.7</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">17:05</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">17:00</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.6</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-1.3</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">86</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.2</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">17:00</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">16:55</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.6</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-1.4</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">86</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.0</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">16:55</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">16:50</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.5</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-1.3</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">86</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.2</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">16:50</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">16:45</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.5</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-1.3</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">86</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.2</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">16:45</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF;font-weight:bold">28.11.2026</td>
+		<td class="amth2">16:40</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.5</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-1.2</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">86</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.3</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">16:40</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">16:35</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.4</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-1.2</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">85</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.2</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">16:35</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">16:30</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.3</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-1.1</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">85</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.6</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">16:30</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">16:25</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.3</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.9</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">85</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.3</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">16:25</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">16:20</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.2</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.8</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">85</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.6</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">16:20</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">16:15</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.1</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.8</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">84</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.9</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">16:15</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">16:10</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.1</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.7</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">84</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.2</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">16:10</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">16:05</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.0</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.6</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">84</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.3</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">16:05</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">16:00</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.1</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.4</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">84</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.3</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">16:00</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">15:55</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.1</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.3</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">84</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.2</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">99</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">15:55</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">15:50</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.1</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.3</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">84</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.4</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">99</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">15:50</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">15:45</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.1</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.2</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">84</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.1</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">99</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">15:45</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">15:40</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.2</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.1</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">84</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.6</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">99</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">15:40</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">15:35</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.2</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.0</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">83</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.4</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">99</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">15:35</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">15:30</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.3</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.2</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">83</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.3</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">98</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">15:30</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">15:25</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.2</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.3</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">84</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.5</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">98</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">15:25</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">15:20</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.3</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.4</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">83</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">3.5</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">98</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">15:20</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">15:15</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.3</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.4</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">84</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">3.5</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">98</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">15:15</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">15:10</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.2</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.3</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">84</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">3.7</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">99</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">15:10</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">15:05</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.2</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.3</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">84</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">3.4</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">99</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">15:05</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">15:00</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.2</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.3</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">84</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">3.2</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">99</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">15:00</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">14:55</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.2</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.2</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">84</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">3.3</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">99</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">14:55</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">14:50</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.0</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.1</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">84</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.6</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">99</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">14:50</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">14:45</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.0</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.1</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">84</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">3.0</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">14:45</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF;font-weight:bold">28.11.2026</td>
+		<td class="amth2">14:40</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.0</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.1</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">84</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">3.4</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">14:40</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">14:35</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.1</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.0</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">84</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">3.2</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">99</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">14:35</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">14:30</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.1</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.0</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">84</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">4.0</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">99</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">14:30</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">14:25</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.1</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.1</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">84</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">4.2</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">99</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">14:25</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">14:20</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.2</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.1</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">84</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">4.0</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">99</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">14:20</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">14:15</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.2</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.2</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">85</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">3.7</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">99</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">14:15</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">14:10</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.3</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.4</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">85</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">3.4</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">99</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">14:10</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">14:05</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.3</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.4</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">85</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">3.0</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">99</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">14:05</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">14:00</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.3</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.5</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">85</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.9</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">99</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">14:00</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">13:55</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.3</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.5</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">86</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">3.4</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">13:55</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">13:50</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.3</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.5</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">86</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.9</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">13:50</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">13:45</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.3</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.5</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">86</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.5</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">13:45</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">13:40</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.3</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.4</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">86</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">3.1</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">13:40</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">13:35</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.3</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.4</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">86</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">3.8</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">13:35</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">13:30</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.3</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.4</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">86</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">3.6</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">13:30</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">13:25</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.3</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.5</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">86</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">3.0</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">13:25</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">13:20</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.3</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.5</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">87</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">3.3</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">13:20</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">13:15</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.3</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.6</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">87</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.4</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">13:15</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">13:10</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.2</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.5</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">87</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.4</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">13:10</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">13:05</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.2</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.3</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">87</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">3.2</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">13:05</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">13:00</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.1</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.3</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">88</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.8</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">13:00</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">12:55</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.1</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.3</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">87</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">3.9</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">12:55</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">12:50</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.1</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.3</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">88</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">3.2</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">12:50</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">12:45</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.1</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.2</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">88</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">4.3</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">12:45</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF;font-weight:bold">28.11.2026</td>
+		<td class="amth2">12:40</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.1</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.3</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">88</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">3.2</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">12:40</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">12:35</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.1</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.3</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">88</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">4.2</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">12:35</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">12:30</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.1</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.3</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">89</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">3.9</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">12:30</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">12:25</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.0</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.2</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">89</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">3.7</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">12:25</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">12:20</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.0</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.2</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">89</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">3.9</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">12:20</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">12:15</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.1</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.1</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">89</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">3.6</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">12:15</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">12:10</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.2</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.0</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">89</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">3.6</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">12:10</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">12:05</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.2</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.1</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">89</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">3.6</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">12:05</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">12:00</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.2</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.2</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">89</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">4.0</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">12:00</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">11:55</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.2</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.1</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">89</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">4.3</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">11:55</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">11:50</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.2</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.1</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">89</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">3.4</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">11:50</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">11:45</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.2</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.1</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">89</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">4.0</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">11:45</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">11:40</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.2</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.0</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">89</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">4.0</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">11:40</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">11:35</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.1</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.1</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">89</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">4.0</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">11:35</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">11:30</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.2</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.0</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">90</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">3.7</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">11:30</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">11:25</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.2</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.0</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">90</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">4.3</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">11:25</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">11:20</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.3</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.0</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">90</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">3.0</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">11:20</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">11:15</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.4</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.1</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">89</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">3.6</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">11:15</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">11:10</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.4</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.1</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">89</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">3.3</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">11:10</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">11:05</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.4</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.1</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">89</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.6</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">11:05</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">11:00</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.3</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.1</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">89</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.3</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">11:00</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">10:55</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.4</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.1</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">90</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.4</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">10:55</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">10:50</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.5</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.2</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">91</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.7</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">10:50</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">10:45</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.6</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.3</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">91</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">3.1</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">10:45</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF;font-weight:bold">28.11.2026</td>
+		<td class="amth2">10:40</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.6</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.3</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">91</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.9</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">10:40</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">10:35</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.7</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.3</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">92</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.7</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">10:35</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">10:30</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.8</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.6</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">92</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.8</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">10:30</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">10:25</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-1.0</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.7</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">92</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.9</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">10:25</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">10:20</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-1.1</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-0.8</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">92</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.6</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">10:20</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">10:15</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-1.3</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-1.1</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">92</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">0.5</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">10:15</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">10:10</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-1.4</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-1.2</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">92</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">0.7</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">10:10</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">10:05</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-1.3</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-1.1</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">92</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.0</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">10:05</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">10:00</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-1.3</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-1.2</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">92</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.0</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">10:00</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">09:55</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-1.3</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-1.0</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">92</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.6</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">09:55</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">09:50</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-1.4</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-1.1</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">93</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.5</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">09:50</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">09:45</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-1.3</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-1.1</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">93</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.0</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">09:45</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">09:40</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-1.3</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-1.2</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">93</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.3</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">09:40</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">09:35</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-1.7</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-1.5</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">93</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.4</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">09:35</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">09:30</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-1.6</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-1.6</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">93</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.4</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">09:30</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">09:25</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-1.5</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-1.5</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">94</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.3</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">09:25</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">09:20</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-1.6</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-1.6</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">94</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.9</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">09:20</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">09:15</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-1.7</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-1.7</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">94</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.0</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">09:15</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">09:10</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-1.7</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-1.8</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">94</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.0</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">09:10</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">09:05</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-1.7</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-1.9</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">95</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.9</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">09:05</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">09:00</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-1.9</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-2.1</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">95</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.6</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">09:00</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">08:55</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-2.1</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-2.4</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">95</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.7</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">08:55</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">08:50</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-2.1</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-2.6</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">96</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.6</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">08:50</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">08:45</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-2.3</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-2.9</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">96</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.4</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">08:45</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF;font-weight:bold">28.11.2026</td>
+		<td class="amth2">08:40</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-2.4</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.2</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">96</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.2</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">08:40</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">08:35</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-2.3</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-2.9</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">96</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.8</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">08:35</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">08:30</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-2.4</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-2.9</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">97</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.0</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">08:30</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">08:25</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-2.4</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.1</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">97</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.1</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">08:25</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">08:20</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-2.5</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.2</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">97</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.9</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">08:20</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">08:15</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-2.6</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.3</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">97</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.8</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">08:15</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">08:10</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-2.8</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.4</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">97</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.8</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">08:10</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">08:05</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-2.8</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.5</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">97</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.5</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">08:05</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">08:00</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-2.8</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.5</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">97</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.3</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">08:00</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">07:55</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-2.7</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.3</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">97</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.6</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">07:55</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">07:50</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-2.6</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.3</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">97</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.1</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">07:50</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">07:45</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-2.6</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.5</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">98</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.1</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">07:45</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">07:40</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-2.7</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.6</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">98</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.4</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">07:40</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">07:35</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-2.9</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.9</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">98</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.2</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">07:35</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">07:30</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-2.9</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.9</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">98</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.1</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">07:30</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">07:25</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-2.9</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.9</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">98</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.3</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">07:25</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">07:20</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-2.9</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.8</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">99</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.6</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">07:20</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">07:15</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.0</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.9</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">99</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.4</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">07:15</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">07:10</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.0</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.9</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">99</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.6</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">07:10</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">07:05</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.2</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.1</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">99</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.5</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">07:05</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">07:00</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.3</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.1</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">99</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.1</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">07:00</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">06:55</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.2</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.1</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.9</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">06:55</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">06:50</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.3</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.4</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.8</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">06:50</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">06:45</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.4</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.4</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.7</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">06:45</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF;font-weight:bold">28.11.2026</td>
+		<td class="amth2">06:40</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.6</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.7</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.7</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">06:40</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">06:35</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.7</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.7</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.7</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">06:35</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">06:30</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.8</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.8</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.6</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">06:30</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">06:25</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.9</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.8</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.6</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">06:25</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">06:20</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.9</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.9</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.4</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">06:20</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">06:15</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.2</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-5.5</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">0.9</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">06:15</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">06:10</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.4</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-5.9</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.2</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">06:10</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">06:05</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.4</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-5.6</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.4</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">06:05</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">06:00</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.4</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-5.5</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.4</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">06:00</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">05:55</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.1</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-5.4</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.4</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">05:55</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">05:50</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.2</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-5.3</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.7</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">05:50</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">05:45</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.3</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-5.3</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">99</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.8</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">05:45</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">05:40</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.8</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.8</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.8</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">05:40</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">05:35</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.6</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.5</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.0</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">05:35</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">05:30</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.5</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.5</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.0</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">05:30</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">05:25</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.5</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.4</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.3</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">05:25</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">05:20</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.4</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.4</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.4</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">05:20</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">05:15</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.6</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.5</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.4</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">05:15</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">05:10</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.8</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.7</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.4</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">05:10</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">05:05</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.8</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.7</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.3</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">05:05</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">05:00</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.1</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.9</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.1</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">05:00</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">04:55</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.8</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.7</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.7</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">04:55</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">04:50</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.6</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.3</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.7</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">04:50</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">04:45</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.6</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.2</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.0</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">04:45</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF;font-weight:bold">28.11.2026</td>
+		<td class="amth2">04:40</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.5</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.9</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.1</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">04:40</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">04:35</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.7</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.9</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.0</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">04:35</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">04:30</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.6</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.7</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.4</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">04:30</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">04:25</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.6</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.7</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.4</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">04:25</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">04:20</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.8</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.8</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.5</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">04:20</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">04:15</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.8</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.8</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.4</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">04:15</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">04:10</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.7</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.8</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.5</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">04:10</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">04:05</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.8</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.1</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.8</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">04:05</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">04:00</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.8</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.2</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">3.2</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">04:00</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">03:55</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.8</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.4</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">3.2</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">03:55</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">03:50</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.8</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.4</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">3.1</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">03:50</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">03:45</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.8</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.3</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">3.3</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">03:45</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">03:40</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.7</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.1</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">3.4</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">03:40</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">03:35</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.4</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.8</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">3.6</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">03:35</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">03:30</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.4</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.7</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">3.4</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">03:30</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">03:25</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.4</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.8</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.9</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">03:25</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">03:20</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.6</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.0</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.4</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">03:20</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">03:15</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.9</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.4</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.7</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">03:15</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">03:10</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.3</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-5.0</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">99</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.4</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">03:10</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">03:05</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.2</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-5.1</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">99</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.6</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">03:05</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">03:00</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.0</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.9</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">99</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.0</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">03:00</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">02:55</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.0</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.7</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">99</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.4</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">02:55</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">02:50</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.9</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.6</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">99</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.5</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">02:50</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">02:45</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.9</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.7</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">99</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.1</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">02:45</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF;font-weight:bold">28.11.2026</td>
+		<td class="amth2">02:40</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.9</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.7</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">99</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.9</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">02:40</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">02:35</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.8</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.8</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">98</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.6</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">02:35</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">02:30</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.9</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.8</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">98</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.6</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">02:30</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">02:25</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.0</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.7</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">98</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.4</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">02:25</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">02:20</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.9</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.6</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">98</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.9</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">02:20</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">02:15</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.9</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.5</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">98</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.2</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">02:15</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">02:10</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.7</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.4</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">98</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.6</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">02:10</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">02:05</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.6</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.3</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">98</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.8</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">02:05</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">02:00</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.6</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.3</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">98</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">3.1</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">02:00</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">01:55</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.5</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.3</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">98</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.9</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">01:55</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">01:50</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.7</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.6</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">97</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.0</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">01:50</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">01:45</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.8</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.7</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">97</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.6</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">01:45</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">01:40</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.8</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.8</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">96</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.0</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">01:40</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">01:35</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.6</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.3</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">96</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.0</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">01:35</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">01:30</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.4</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.9</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">97</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.5</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">01:30</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">01:25</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.4</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.9</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">96</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.2</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">01:25</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">01:20</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.4</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.8</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">96</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.0</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">01:20</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">01:15</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.3</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.7</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">96</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.3</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">01:15</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">01:10</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.3</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.6</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">96</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.6</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">01:10</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">01:05</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.3</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.5</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">96</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.0</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">01:05</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">01:00</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.4</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.6</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">96</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.8</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">01:00</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">00:55</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.5</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.8</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">96</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.6</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">00:55</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">00:50</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.6</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.3</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">96</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.9</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">00:50</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">00:45</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.9</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.8</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">95</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.8</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">00:45</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF;font-weight:bold">28.11.2026</td>
+		<td class="amth2">00:40</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.1</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-5.2</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">94</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.2</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">00:40</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">00:35</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.0</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-5.1</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">94</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.1</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">00:35</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">00:30</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.7</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.8</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">94</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.4</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">00:30</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">00:25</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.7</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.5</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">94</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.6</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">00:25</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">00:20</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.6</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.2</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">94</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.8</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">00:20</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">00:15</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.6</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.3</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">95</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.0</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">00:15</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">00:10</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.7</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.5</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">94</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.7</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">00:10</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">00:05</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.9</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-5.0</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">94</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.5</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">00:05</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#FFFFFF">&nbsp;</td>
+		<td class="amth2">00:00</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.9</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-5.1</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">93</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.5</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">00:00</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#EEFFFF;font-weight:bold">27.11.2026</td>
+		<td class="amth2">23:55</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.8</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-5.0</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">93</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.8</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">23:55</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#EEFFFF">&nbsp;</td>
+		<td class="amth2">23:50</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.7</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-5.1</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">93</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.6</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">23:50</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#EEFFFF">&nbsp;</td>
+		<td class="amth2">23:45</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.7</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.9</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">93</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.7</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">23:45</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#EEFFFF">&nbsp;</td>
+		<td class="amth2">23:40</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.5</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.6</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">93</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.0</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">23:40</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#EEFFFF">&nbsp;</td>
+		<td class="amth2">23:35</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.4</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.6</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">93</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.0</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">23:35</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#EEFFFF">&nbsp;</td>
+		<td class="amth2">23:30</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.6</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.7</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">92</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.0</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">23:30</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#EEFFFF">&nbsp;</td>
+		<td class="amth2">23:25</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.5</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.5</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">92</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.3</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">23:25</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#EEFFFF">&nbsp;</td>
+		<td class="amth2">23:20</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.5</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.4</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">92</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.4</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">23:20</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#EEFFFF">&nbsp;</td>
+		<td class="amth2">23:15</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.4</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.4</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">92</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.4</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">23:15</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#EEFFFF">&nbsp;</td>
+		<td class="amth2">23:10</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.1</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.2</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">92</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.4</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">23:10</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#EEFFFF">&nbsp;</td>
+		<td class="amth2">23:05</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.2</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.3</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">92</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.3</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">23:05</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#EEFFFF">&nbsp;</td>
+		<td class="amth2">23:00</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.3</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.4</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">92</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.2</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">23:00</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#EEFFFF">&nbsp;</td>
+		<td class="amth2">22:55</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.5</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.8</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">92</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.8</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">22:55</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#EEFFFF">&nbsp;</td>
+		<td class="amth2">22:50</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.5</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.7</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">92</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.8</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">22:50</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#EEFFFF">&nbsp;</td>
+		<td class="amth2">22:45</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.6</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.6</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">91</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.7</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">22:45</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#EEFFFF">&nbsp;</td>
+		<td class="amth2">22:40</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.5</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.4</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">91</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.7</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">22:40</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#EEFFFF">&nbsp;</td>
+		<td class="amth2">22:35</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.4</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.2</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">91</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.0</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">22:35</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#EEFFFF">&nbsp;</td>
+		<td class="amth2">22:30</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.2</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.0</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">90</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.1</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">22:30</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#EEFFFF">&nbsp;</td>
+		<td class="amth2">22:25</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.1</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.9</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">90</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.8</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">22:25</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#EEFFFF">&nbsp;</td>
+		<td class="amth2">22:20</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-2.9</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.6</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">90</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.8</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">22:20</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#EEFFFF">&nbsp;</td>
+		<td class="amth2">22:15</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-2.9</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.6</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">91</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.9</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">22:15</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#EEFFFF">&nbsp;</td>
+		<td class="amth2">22:10</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-2.9</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.6</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">91</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.6</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">22:10</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#EEFFFF">&nbsp;</td>
+		<td class="amth2">22:05</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-2.8</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.4</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">92</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.9</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">22:05</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#EEFFFF">&nbsp;</td>
+		<td class="amth2">22:00</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-2.8</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.4</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">93</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.9</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">22:00</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#EEFFFF;font-weight:bold">27.11.2026</td>
+		<td class="amth2">21:55</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-2.8</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.5</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">93</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.4</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">21:55</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#EEFFFF">&nbsp;</td>
+		<td class="amth2">21:50</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.8</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.2</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">92</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">0.1</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">21:50</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#EEFFFF">&nbsp;</td>
+		<td class="amth2">21:45</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.0</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.2</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">91</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">0.5</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">21:45</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#EEFFFF">&nbsp;</td>
+		<td class="amth2">21:40</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.0</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.1</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">90</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">0.5</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">21:40</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#EEFFFF">&nbsp;</td>
+		<td class="amth2">21:35</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.8</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.9</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">90</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">0.7</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">21:35</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#EEFFFF">&nbsp;</td>
+		<td class="amth2">21:30</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-2.8</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.3</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">91</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.2</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">21:30</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#EEFFFF">&nbsp;</td>
+		<td class="amth2">21:25</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-2.9</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.3</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">92</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.4</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">21:25</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#EEFFFF">&nbsp;</td>
+		<td class="amth2">21:20</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-2.9</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.4</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">92</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.4</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">21:20</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#EEFFFF">&nbsp;</td>
+		<td class="amth2">21:15</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.1</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.8</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">92</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">0.8</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">21:15</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#EEFFFF">&nbsp;</td>
+		<td class="amth2">21:10</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.5</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.0</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">91</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">0.0</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">21:10</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#EEFFFF">&nbsp;</td>
+		<td class="amth2">21:05</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.7</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.1</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">90</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">0.4</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">21:05</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#EEFFFF">&nbsp;</td>
+		<td class="amth2">21:00</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.9</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.2</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">89</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">0.5</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">21:00</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#EEFFFF">&nbsp;</td>
+		<td class="amth2">20:55</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.7</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.1</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">89</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">0.5</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">20:55</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#EEFFFF">&nbsp;</td>
+		<td class="amth2">20:50</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-2.9</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.7</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">89</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.1</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">20:50</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#EEFFFF">&nbsp;</td>
+		<td class="amth2">20:45</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-2.7</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.6</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">89</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.3</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">20:45</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#EEFFFF">&nbsp;</td>
+		<td class="amth2">20:40</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-2.7</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.6</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">89</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.5</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">20:40</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#EEFFFF">&nbsp;</td>
+		<td class="amth2">20:35</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-2.7</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.6</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">89</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.8</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">20:35</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#EEFFFF">&nbsp;</td>
+		<td class="amth2">20:30</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-2.7</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.5</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">89</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.1</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">20:30</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#EEFFFF">&nbsp;</td>
+		<td class="amth2">20:25</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-2.6</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.5</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">90</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.0</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">20:25</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#EEFFFF">&nbsp;</td>
+		<td class="amth2">20:20</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-2.5</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.7</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">91</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.8</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">20:20</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#EEFFFF">&nbsp;</td>
+		<td class="amth2">20:15</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-2.5</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.2</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">93</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.5</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">20:15</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#EEFFFF">&nbsp;</td>
+		<td class="amth2">20:10</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.3</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.8</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">92</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.2</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">20:10</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#EEFFFF">&nbsp;</td>
+		<td class="amth2">20:05</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.6</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.9</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">92</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.1</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">20:05</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#EEFFFF">&nbsp;</td>
+		<td class="amth2">20:00</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.5</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.9</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">92</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">0.9</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">20:00</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#EEFFFF;font-weight:bold">27.11.2026</td>
+		<td class="amth2">19:55</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.6</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-5.0</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">91</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">0.4</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">19:55</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#EEFFFF">&nbsp;</td>
+		<td class="amth2">19:50</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.8</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-5.5</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">91</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">0.3</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">19:50</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#EEFFFF">&nbsp;</td>
+		<td class="amth2">19:45</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.0</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-5.5</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">90</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">0.8</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">19:45</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#EEFFFF">&nbsp;</td>
+		<td class="amth2">19:40</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.1</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-5.4</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">89</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">0.5</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">19:40</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#EEFFFF">&nbsp;</td>
+		<td class="amth2">19:35</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.5</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-5.7</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">89</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">0.1</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">19:35</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#EEFFFF">&nbsp;</td>
+		<td class="amth2">19:30</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-2.9</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-5.4</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">89</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">0.7</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">19:30</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#EEFFFF">&nbsp;</td>
+		<td class="amth2">19:25</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-2.8</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-5.3</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">89</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.0</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">19:25</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#EEFFFF">&nbsp;</td>
+		<td class="amth2">19:20</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-2.9</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.7</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">89</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.2</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">19:20</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#EEFFFF">&nbsp;</td>
+		<td class="amth2">19:15</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.0</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.8</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">90</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.5</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">19:15</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#EEFFFF">&nbsp;</td>
+		<td class="amth2">19:10</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.1</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.7</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">90</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">1.8</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">19:10</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#EEFFFF">&nbsp;</td>
+		<td class="amth2">19:05</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.1</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.4</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">89</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.0</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">19:05</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#EEFFFF">&nbsp;</td>
+		<td class="amth2">19:00</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.0</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.0</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">90</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.6</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">19:00</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#EEFFFF">&nbsp;</td>
+		<td class="amth2">18:55</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.0</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.0</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">90</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.8</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">18:55</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#EEFFFF">&nbsp;</td>
+		<td class="amth2">18:50</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.2</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.2</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">90</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.7</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">18:50</td>
+	</tr>
+	<tr>
+		<td class="amtd" style="background-color:#EEFFFF">&nbsp;</td>
+		<td class="amth2">18:45</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-3.2</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.2</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">90</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.7</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">100</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">18:45</td>
+	</tr>
+	<tr>
+		<td class="amth2" style="vertical-align:top;text-align:center;">&nbsp;</td>
+		<td class="amth2" style="vertical-align:top;text-align:center;">&nbsp;</td>
+		<td class="amth2" style="vertical-align:top;text-align:center;" nowrap="nowrap">Temp.</br>(2 m)</br></br>[°C]</td>
+		<td class="amth2" style="vertical-align:top;text-align:center;" nowrap="nowrap">Temp.</br>(20 cm)</br></br>[°C]</td>
+		<td class="amth2" style="vertical-align:top;text-align:center;" nowrap="nowrap">Luftfeuchte</br></br></br>[%]</td>
+		<td class="amth2" style="vertical-align:top;text-align:center;" nowrap="nowrap">Wind</br></br></br>[m/s]</td>
+		<td class="amth2" style="vertical-align:top;text-align:center;" nowrap="nowrap">Blattnässe</br></br></br>[%]</td>
+		<td class="amth2" style="vertical-align:top;text-align:center;" nowrap="nowrap">Nieder-<br/>schlag</br></br>[mm]</td>
+		<td class="amth2" style="vertical-align:top;text-align:center;">&nbsp;</td>
+	</tr>
+	<tr>
+		<td class="amtd" colspan="9" style="font-size:2px;">&#160;</td>
+	</tr>
+	<tr>
+		<td class="amtd">&nbsp;</td>
+		<td class="amth2">&#216;</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-2.2</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-2.7</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">92</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">2.2</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">99</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">-</td>
+		<td class="amth2">&#216;</td>
+	</tr>
+	<tr>
+		<td class="amtd">&nbsp;</td>
+		<td class="amth2">Min.</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-4.4</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-5.9</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">-</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">-</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">-</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">-</td>
+		<td class="amth2">Min.</td>
+	</tr>
+	<tr>
+		<td class="amtd">&nbsp;</td>
+		<td class="amth2">Max.</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.3</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">0.6</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">-</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">-</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">-</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">-</td>
+		<td class="amth2">Max.</td>
+	</tr>
+	<tr>
+		<td class="amtd">&nbsp;</td>
+		<td class="amth2">&#8721;</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-</td>
+		<td class="amtd" style="background-color:#FFF7DD;text-align:center;">-</td>
+		<td class="amtd" style="background-color:#CCFFCC;text-align:center;">-</td>
+		<td class="amtd" style="background-color:#E6FCEF;text-align:center;">-</td>
+		<td class="amtd" style="background-color:#FEE4FE;text-align:center;">-</td>
+		<td class="amtd" style="background-color:#EEFFFF;text-align:center;">0.0</td>
+		<td class="amth2">&#8721;</td>
+	</tr>
+	<tr>
+		<td class="amtd" colspan="9" style="text-align:left;height:24px;vertical-align:top" nowrap="nowrap">Quelle: Agrarmeteorologie Rheinland-Pfalz,<br/>alle Angaben ohne Gew&#228;hr!<br/>Zuletzt ge&#228;ndert: 28.11.26 - 18:47 Uhr</td>
+	</tr>
+</tbody>
+</table>
+</div><div><span style="font-size:4pt;">&#160;</span></div>
+</div>
+</div>
+</body>
+</html>
