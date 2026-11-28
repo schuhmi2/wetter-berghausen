@@ -21,7 +21,7 @@ scripts/fetch_weather.py  ── 4 Abrufe ─▶ site/ + data/weather.json ─�
 - Die Stationsseite lädt ihre Daten per iframe von `dlr-web-daten1.aspdienste.de`.
   Der Collector ruft genau diese vier Seiten ab (Aktuell `wetterakt.pl`, Vorhersage
   `wetterprog_meteo.pl`, 5-Min `wetter.min5.pl?hh=24`, Tageswerte `wetter.dd.pl`),
-  mit 3 s Pause dazwischen – also ca. 16 Anfragen pro Stunde, unabhängig von der Besucherzahl.
+  mit 10 s Pause dazwischen und höchstens einem verzögerten Wiederholversuch bei HTTP 429 – also ca. 16 Anfragen pro Stunde, unabhängig von der Besucherzahl.
 - Besucher laden nur die statische Seite und `data/weather.json` von GitHub Pages;
   die Station wird nie vom Browser aus angefragt. Die Seite lädt die JSON alle 5 Minuten neu.
 - Schlägt ein Abruf fehl (z. B. HTTP 429), bleibt der zuletzt veröffentlichte Stand dieses

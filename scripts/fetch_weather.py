@@ -36,9 +36,11 @@ URLS = {
 }
 # The station reports all times in MEZ (UTC+1) all year round.
 MEZ = timezone(timedelta(hours=1))
-# The data host rejects non-browser user agents (HTTP 403).
-USER_AGENT = "Mozilla/5.0 (compatible; wetter-berghausen/1.0; +https://github.com/schuhmi2/wetter-berghausen)"
-REQUEST_PAUSE_S = 3
+# The data host answers bot-style user agents ("compatible; ...; +http...") with HTTP 403.
+USER_AGENT = "Mozilla/5.0 (wetter-berghausen)"
+# The host rate-limits bursts (HTTP 429 after a few requests within seconds).
+REQUEST_PAUSE_S = 10
+RETRY_429_MAX_WAIT_S = 30
 
 
 class ParseError(Exception):
@@ -295,18 +297,24 @@ def fetch(url: str) -> str:
         "User-Agent": USER_AGENT,
         "Accept": "text/html,application/xhtml+xml",
         "Accept-Language": "de",
-        "Referer": "https://www.wetter.rlp.de/",
     })
-    try:
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            body = resp.read()
-            charset = resp.headers.get_content_charset() or "utf-8"
-    except urllib.error.HTTPError as e:
-        if e.code == 429:
-            raise RuntimeError(f"Rate-Limit erreicht (HTTP 429, Retry-After={e.headers.get('Retry-After')})") from e
-        raise RuntimeError(f"HTTP {e.code}") from e
-    except (urllib.error.URLError, TimeoutError) as e:
-        raise RuntimeError(f"Netzwerkfehler: {getattr(e, 'reason', e)}") from e
+    for attempt in (1, 2):
+        try:
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                body = resp.read()
+                charset = resp.headers.get_content_charset() or "utf-8"
+            break
+        except urllib.error.HTTPError as e:
+            if e.code != 429:
+                raise RuntimeError(f"HTTP {e.code}") from e
+            retry_after = e.headers.get("Retry-After")
+            wait = int(retry_after) if (retry_after or "").isdigit() else 15
+            if attempt == 2 or wait > RETRY_429_MAX_WAIT_S:
+                raise RuntimeError(f"Rate-Limit erreicht (HTTP 429, Retry-After={retry_after})") from e
+            print(f"INFO: HTTP 429, neuer Versuch in {wait} s", file=sys.stderr)
+            time.sleep(wait)
+        except (urllib.error.URLError, TimeoutError) as e:
+            raise RuntimeError(f"Netzwerkfehler: {getattr(e, 'reason', e)}") from e
     return body.decode(charset, errors="replace")
 
 

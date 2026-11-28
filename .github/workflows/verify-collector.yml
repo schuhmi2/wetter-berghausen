@@ -6,6 +6,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 -m unittest discover -s tests
-      - run: mkdir -p out && python3 scripts/_diag.py; curl -sS -o /dev/null -w "curl %{http_code}\n" -A "Mozilla/5.0 (wetter-berghausen probe)" "https://dlr-web-daten1.aspdienste.de/cgi-bin/wetter.min5.pl?c=9&sid=23&t=1,2,6,9,7,8&hh=24"; python3 scripts/fetch_weather.py --out out/weather.json
+      - run: mkdir -p out && python3 scripts/fetch_weather.py --out out/weather.json
       - uses: actions/upload-artifact@v4
         with: { name: weather, path: out }
