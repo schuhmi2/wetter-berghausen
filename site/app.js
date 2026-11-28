@@ -59,6 +59,7 @@ function renderCurrent(sec, hist) {
       ${kv("Luftfeuchte", withUnit(useSample && has(s.humidity) ? s.humidity : c.humidity, "%", 0))}
       ${kv("Wind", `${withUnit(useSample && has(s.wind_ms) ? s.wind_ms : c.wind_ms, "m/s")}${has(c.wind_bft) ? ` · ${n(c.wind_bft, 0)} Bft` : ""}`)}
       ${kv("Temp. 20 cm", withUnit(useSample && has(s.temp_20cm) ? s.temp_20cm : c.temp_20cm, "°C"))}
+      ${kv("Bodentemp. 5 cm", withUnit(c.temp_5cm, "°C"))}
       ${kv("Blattnässe", withUnit(useSample && has(s.leaf_wetness) ? s.leaf_wetness : c.leaf_wetness, "%", 0))}
       ${kv("Regen letzte Std.", withUnit(c.rain_hour, "mm"))}
       ${kv("Strahlung heute", withUnit(c.radiation, "Wh/m²", 0))}

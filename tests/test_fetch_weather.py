@@ -41,6 +41,7 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(d["measured_at"], "2026-11-28T18:00:00+01:00")
         self.assertEqual(d["temp_2m"], -0.8)
         self.assertEqual(d["temp_20cm"], -1.6)
+        self.assertEqual(d["temp_5cm"], 1.0)
         self.assertEqual(d["feels_like"], -5.0)
         self.assertEqual(d["humidity"], 86.4)
         self.assertEqual(d["wind_ms"], 3.1)

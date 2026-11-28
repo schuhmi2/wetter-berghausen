@@ -6,7 +6,7 @@ gehostet auf GitHub Pages: <https://schuhmi2.github.io/wetter-berghausen/>
 
 Angezeigt werden nur:
 
-- **Aktuell** – neuester 5-Minuten-Wert plus Stundenwerte (gefühlte Temperatur, Bft, Strahlung)
+- **Aktuell** – neuester 5-Minuten-Wert plus Stundenwerte (gefühlte Temperatur, Bodentemperatur 5 cm, Bft, Strahlung)
 - **Niederschlag** – heute (Summe ab 0 Uhr) und gestern (Tagessumme der Station)
 - **Vorhersage** – 7-Tage-Vorhersage der Station (meteoblue)
 - **5-Min** – rollierende 24 Stunden (Temperatur, Regen, Wind, Luftfeuchte + Tabelle)

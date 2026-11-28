@@ -152,6 +152,7 @@ def parse_current(html: str) -> dict:
         "temp_2m": last("Temperatur 2 m"),
         "feels_like": last("Gefühlte Temperatur"),
         "temp_20cm": last("Temperatur 20 cm"),
+        "temp_5cm": last("Bodentemp. 5 cm"),
         "rain_today": last("Niederschlag (∑ ab 0 Uhr)"),
         "leaf_wetness": last("Blattnässe"),
         "humidity": last("Rel. Luftfeuchte"),
