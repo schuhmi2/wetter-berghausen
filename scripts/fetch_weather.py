@@ -36,7 +36,8 @@ URLS = {
 }
 # The station reports all times in MEZ (UTC+1) all year round.
 MEZ = timezone(timedelta(hours=1))
-USER_AGENT = "wetter-berghausen/1.0 (+https://github.com/schuhmi2/wetter-berghausen)"
+# The data host rejects non-browser user agents (HTTP 403).
+USER_AGENT = "Mozilla/5.0 (compatible; wetter-berghausen/1.0; +https://github.com/schuhmi2/wetter-berghausen)"
 REQUEST_PAUSE_S = 3
 
 
@@ -290,7 +291,12 @@ def parse_daily_rain(html: str, day: date) -> float | None:
 # --------------------------------------------------------------------------- fetching
 
 def fetch(url: str) -> str:
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept-Language": "de"})
+    req = urllib.request.Request(url, headers={
+        "User-Agent": USER_AGENT,
+        "Accept": "text/html,application/xhtml+xml",
+        "Accept-Language": "de",
+        "Referer": "https://www.wetter.rlp.de/",
+    })
     try:
         with urllib.request.urlopen(req, timeout=30) as resp:
             body = resp.read()
@@ -322,13 +328,14 @@ def section(prev: dict | None, fn) -> dict:
 
 def collect(prev: dict, fetcher=fetch, today_mez: date | None = None) -> dict:
     prev = prev or {}
-    pages: dict[str, str] = {}
+    requests_made = 0
 
     def get(key, **fmt):
-        if pages:
-            time.sleep(REQUEST_PAUSE_S if fetcher is fetch else 0)
-        pages[key] = fetcher(URLS[key].format(**fmt))
-        return pages[key]
+        nonlocal requests_made
+        if requests_made and fetcher is fetch:
+            time.sleep(REQUEST_PAUSE_S)
+        requests_made += 1
+        return fetcher(URLS[key].format(**fmt))
 
     current = section(prev.get("current"), lambda: parse_current(get("current")))
     forecast = section(prev.get("forecast"), lambda: parse_forecast(get("forecast")))
