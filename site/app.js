@@ -4,7 +4,7 @@ const DATA_URL = "data/weather.json";
 const TZ = "Europe/Berlin";
 const RELOAD_MS = 5 * 60 * 1000;
 const STALE_DATA_MIN = 45;      // site build older than this -> warn
-const STALE_MEASURE_MIN = 120;  // newest measurement older than this -> warn
+const STALE_MEASURE_MIN = 45;   // provider delay plus one collection interval
 
 const fmtTime = new Intl.DateTimeFormat("de-DE", { timeZone: TZ, hour: "2-digit", minute: "2-digit" });
 const fmtDateTime = new Intl.DateTimeFormat("de-DE", {
@@ -64,7 +64,7 @@ function renderCurrent(sec, hist) {
       ${kv("Regen letzte Std.", withUnit(c.rain_hour, "mm"))}
       ${kv("Strahlung heute", withUnit(c.radiation, "Wh/m²", 0))}
     </div>
-    <p class="meta">Gemessen ${esc(fmtDateTime.format(new Date(at)))} (${esc(ago(at))})${useSample ? " · 5-Min-Wert" : " · Stundenmittel"}</p>`;
+    <p class="meta">Gemessen ${esc(fmtDateTime.format(new Date(at)))} (<span data-measured-at="${esc(at)}">${esc(ago(at))}</span>)${useSample ? " · 5-Min-Wert" : " · Stundenmittel"}</p>`;
 }
 
 function renderRain(sec) {
@@ -314,10 +314,23 @@ function updateStatus(err) {
   const el = document.getElementById("status");
   if (!lastData) { el.textContent = err ? `Daten konnten nicht geladen werden (${err}).` : "Lade Daten …"; return; }
   const g = lastData.generated_at;
-  let txt = `Aktualisiert ${fmtDateTime.format(new Date(g))} (${ago(g)})`;
+  let txt = `Letzter Abruf ${fmtDateTime.format(new Date(g))} (${ago(g)})`;
+  const c = lastData.current?.data;
+  const samples = lastData.history?.data?.samples;
+  const latest = samples?.length ? samples[samples.length - 1] : null;
+  const at = latest && has(latest.temp_2m) && (!c || new Date(latest.t) > new Date(c.measured_at))
+    ? latest.t : c?.measured_at;
+  if (at) txt += ` · Messung ${fmtTime.format(new Date(at))} (${ago(at)})`;
   if (minutesAgo(g) > STALE_DATA_MIN) txt += " – Aktualisierung verzögert";
   if (err) txt += " – Neu laden fehlgeschlagen";
   el.textContent = txt;
+}
+
+function refreshAges() {
+  updateStatus();
+  for (const element of document.querySelectorAll("[data-measured-at]")) {
+    element.textContent = ago(element.dataset.measuredAt);
+  }
 }
 
 async function load() {
@@ -338,4 +351,5 @@ async function load() {
 
 load();
 setInterval(load, RELOAD_MS);
+setInterval(refreshAges, 60 * 1000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });

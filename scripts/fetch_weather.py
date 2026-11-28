@@ -20,6 +20,7 @@ import time
 import urllib.error
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
+from html import unescape
 from html.parser import HTMLParser
 
 STATION_URL = (
@@ -125,7 +126,8 @@ def _find_row(rows, label_prefix):
 
 
 def _modified(html: str) -> str | None:
-    m = re.search(r"Zuletzt geändert:\s*(\d{2})\.(\d{2})\.(\d{2})\s*-\s*(\d{2}):(\d{2})", html)
+    text = re.sub(r"<[^>]+>", " ", unescape(html))
+    m = re.search(r"Zuletzt geändert:\s*(\d{2})\.(\d{2})\.(\d{2})\s*-\s*(\d{2}):(\d{2})", text)
     if not m:
         return None
     dd, mo, yy, hh, mi = map(int, m.groups())
@@ -298,6 +300,8 @@ def fetch(url: str) -> str:
         "User-Agent": USER_AGENT,
         "Accept": "text/html,application/xhtml+xml",
         "Accept-Language": "de",
+        "Cache-Control": "no-cache, no-store",
+        "Pragma": "no-cache",
     })
     for attempt in (1, 2):
         try:
@@ -326,7 +330,8 @@ def now_iso() -> str:
 def section(prev: dict | None, fn) -> dict:
     """Run fn(); on failure fall back to the previous good data, marked stale."""
     try:
-        return {"status": "ok", "updated_at": now_iso(), "error": None, "data": fn()}
+        data = fn()
+        return {"status": "ok", "updated_at": now_iso(), "error": None, "data": data}
     except Exception as e:  # noqa: BLE001 - every failure must be reported, not crash the run
         msg = f"{type(e).__name__}: {e}" if not isinstance(e, (RuntimeError, ParseError)) else str(e)
         print(f"WARN: {msg}", file=sys.stderr)
@@ -405,6 +410,13 @@ def main(argv=None) -> int:
         json.dump(result, f, ensure_ascii=False, separators=(",", ":"))
     statuses = {k: result[k]["status"] for k in ("current", "forecast", "history", "rain")}
     print(json.dumps(statuses))
+    history = result["history"].get("data")
+    if history and history.get("samples"):
+        latest = history["samples"][-1]["t"]
+        age = (datetime.now(timezone.utc) - datetime.fromisoformat(latest)).total_seconds() / 60
+        print(f"Latest station measurement: {latest} ({age:.1f} minutes old); "
+              f"provider publication: {history.get('source_modified')}; "
+              f"collected: {result['history']['updated_at']}")
     # Fail the job only if nothing at all could be fetched, so problems are visible.
     return 1 if all(s != "ok" for s in statuses.values()) else 0
 

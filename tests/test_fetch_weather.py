@@ -46,6 +46,7 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(d["humidity"], 86.4)
         self.assertEqual(d["wind_ms"], 3.1)
         self.assertEqual(d["rain_today"], 0.0)
+        self.assertEqual(d["source_modified"], "2026-11-28T18:49:00+01:00")
 
     def test_forecast_days(self):
         f = fw.parse_forecast(fixture("forecast"))
@@ -65,6 +66,7 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(s[-1]["t"], "2026-11-28T18:40:00+01:00")
         self.assertEqual(s[-1]["temp_2m"], -1.2)
         self.assertEqual(s[-1]["rain"], 0.0)
+        self.assertEqual(h["source_modified"], "2026-11-28T18:47:00+01:00")
 
     def test_daily_rain_missing_day_is_none_not_zero(self):
         html = fixture("daily")

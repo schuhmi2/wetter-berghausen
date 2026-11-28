@@ -25,9 +25,12 @@ scripts/fetch_weather.py  ── 4 Abrufe ─▶ site/ + data/weather.json ─�
 - Die Stationsseite lädt ihre Daten per iframe von `dlr-web-daten1.aspdienste.de`.
   Der Collector ruft genau diese vier Seiten ab (Aktuell `wetterakt.pl`, Vorhersage
   `wetterprog_meteo.pl`, 5-Min `wetter.min5.pl?hh=24`, Tageswerte `wetter.dd.pl`),
-  mit 10 s Pause dazwischen und höchstens einem verzögerten Wiederholversuch bei HTTP 429 – also ca. 16 Anfragen pro Stunde, unabhängig von der Besucherzahl.
+  mit 10 s Pause dazwischen und höchstens einem verzögerten Wiederholversuch bei HTTP 429.
+  Die automatische Aktualisierung läuft alle 5 Minuten (ca. 48 Anfragen/Stunde),
+  unabhängig von der Besucherzahl.
 - Besucher laden nur die statische Seite und `data/weather.json` von GitHub Pages;
-  die Station wird nie vom Browser aus angefragt. Die Seite lädt die JSON alle 5 Minuten neu.
+  die Station wird nie vom Browser aus angefragt. Die Seite lädt die JSON alle 5 Minuten neu
+  und aktualisiert die Altersanzeigen jede Minute.
 - Für neue Funktionen muss ein bereits geöffnetes Browser-Tab neu geladen werden.
   Versions-URLs verhindern, dass danach alte JavaScript- oder CSS-Dateien verwendet werden.
 - Schlägt ein Abruf fehl (z. B. HTTP 429), bleibt der zuletzt veröffentlichte Stand dieses
@@ -50,8 +53,16 @@ Manuell aktualisieren: Actions → *Wetterdaten & Pages* → *Run workflow*.
 
 ## Hinweise
 
-- Geplante GitHub-Actions-Läufe können sich verzögern; „alle 15 Minuten“ ist ein Richtwert.
-  Die Seite zeigt an, wann zuletzt aktualisiert wurde, und warnt bei Verzögerungen.
+- Geplante GitHub-Actions-Läufe können sich verzögern; „alle 5 Minuten“ ist ein Richtwert.
+  Die Abrufe sind versetzt für die Minuten 2, 7, 12, 17, 22, 27, 32, 37, 42, 47, 52
+  und 57 (UTC) eingeplant, um volle Stunden zu meiden.
+  Die Seite zeigt getrennt den letzten Abruf und die letzte Messung und warnt bei Verzögerungen.
+- Laut [FAQ des Anbieters](https://www.wetter.rlp.de/Agrarmeteorologie/Service/Haeufige-Fragen-FAQ/WieoftwirddasAngebotaktualisiert)
+  werden Stationsdaten normalerweise alle 10 Minuten, im Winter aber nur dreimal pro Stunde
+  veröffentlicht. Ein erfolgreicher Abruf garantiert deshalb keine neue Messung. Die 5-Minuten-
+  Abfragen sorgen dafür, dass ein veröffentlichter Wert bei einem planmäßigen Lauf zeitnah
+  übernommen wird; die Quelle selbst kann im Winter trotzdem bis zu 20 Minuten zwischen
+  Aktualisierungen benötigen. GitHub Actions kann Läufe zusätzlich verzögern.
 - In öffentlichen Repositories deaktiviert GitHub geplante Workflows nach 60 Tagen ohne
   Repository-Aktivität. Dann unter Actions den Workflow wieder aktivieren.
 - Ändert der Anbieter das Seitenformat, schlägt der betroffene Bereich sichtbar fehl;
