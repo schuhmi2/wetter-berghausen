@@ -1,10 +1,10 @@
 "use strict";
 
-const DATA_URL = "data/weather.json";
+const DATA_URL = globalThis.WEATHER_API_URL || "";
 const TZ = "Europe/Berlin";
-const RELOAD_MS = 5 * 60 * 1000;
-const STALE_DATA_MIN = 45;      // site build older than this -> warn
-const STALE_MEASURE_MIN = 25;   // provider's 20-minute winter cadence plus collection time
+const RELOAD_MS = 60 * 1000;
+const STALE_DATA_MIN = 10;
+const STALE_MEASURE_MIN = 20;
 
 const fmtTime = new Intl.DateTimeFormat("de-DE", { timeZone: TZ, hour: "2-digit", minute: "2-digit" });
 const fmtDateTime = new Intl.DateTimeFormat("de-DE", {
@@ -40,16 +40,20 @@ function kv(k, v) {
   return `<div class="kv"><div class="k">${esc(k)}</div><div class="v">${v}</div></div>`;
 }
 
+function latestReading(sec, hist) {
+  const c = sec?.data;
+  const sample = hist?.data?.samples?.findLast((s) => has(s.temp_2m) && Number.isFinite(new Date(s.t).getTime()));
+  const useSample = sample && (!c || new Date(sample.t) > new Date(c.measured_at));
+  return { sample, useSample, at: useSample ? sample.t : c?.measured_at };
+}
+
 function renderCurrent(sec, hist) {
   const c = sec?.data;
   if (!c) return notice(sec, "Aktuelle Werte");
   // Newest 5-minute sample is more recent than the hourly overview.
-  const s = hist?.data?.samples?.length ? hist.data.samples[hist.data.samples.length - 1] : null;
-  const useSample = s && has(s.temp_2m) && new Date(s.t) > new Date(c.measured_at);
+  const { sample: s, useSample, at } = latestReading(sec, hist);
   const t = useSample ? s.temp_2m : c.temp_2m;
-  const at = useSample ? s.t : c.measured_at;
-  const old = minutesAgo(at) > STALE_MEASURE_MIN
-    ? `<p class="note stale">⚠️ Letzte Messung ${esc(ago(at))}.</p>` : "";
+  const old = `<p class="note stale" data-measure-warning${minutesAgo(at) > STALE_MEASURE_MIN ? "" : " hidden"}>⚠️ Letzte Messung ${esc(ago(at))}; älter als 20 Minuten.</p>`;
   return `${notice(sec, "Aktuelle Werte")}${old}
     <div class="hero">
       <span class="temp">${n(t)}°</span>
@@ -296,6 +300,8 @@ function renderHistory(sec) {
 // ---------- main -------------------------------------------------------------
 
 let lastData = null;
+let lastLoadError = null;
+let loading = false;
 
 function render(data) {
   const set = (name, html) => { document.querySelector(`[data-section="${name}"]`).innerHTML = html; };
@@ -310,21 +316,19 @@ function render(data) {
   updateStatus();
 }
 
-function updateStatus(err) {
+function updateStatus(err = lastLoadError) {
   const el = document.getElementById("status");
   if (!lastData) { el.textContent = err ? `Daten konnten nicht geladen werden (${err}).` : "Lade Daten …"; return; }
   const g = lastData.generated_at;
   let txt = `Letzter Abruf ${fmtDateTime.format(new Date(g))} (${ago(g)})`;
-  const c = lastData.current?.data;
-  const samples = lastData.history?.data?.samples;
-  const latest = samples?.length ? samples[samples.length - 1] : null;
-  const at = latest && has(latest.temp_2m) && (!c || new Date(latest.t) > new Date(c.measured_at))
-    ? latest.t : c?.measured_at;
+  const { at } = latestReading(lastData.current, lastData.history);
   if (at) txt += ` · Messung ${fmtTime.format(new Date(at))} (${ago(at)})`;
   const sourceUpdated = lastData.history?.data?.source_modified;
   if (sourceUpdated) txt += ` · Stationsseite ${fmtTime.format(new Date(sourceUpdated))}`;
   if (minutesAgo(g) > STALE_DATA_MIN) txt += " – Aktualisierung verzögert";
-  if (err) txt += " – Neu laden fehlgeschlagen";
+  if (at && minutesAgo(at) > STALE_MEASURE_MIN) txt += " – Messung älter als 20 Minuten";
+  if (lastData.service?.error) txt += ` – ${lastData.service.error}`;
+  if (err) txt += ` – Neu laden fehlgeschlagen (${err})`;
   el.textContent = txt;
 }
 
@@ -333,21 +337,64 @@ function refreshAges() {
   for (const element of document.querySelectorAll("[data-measured-at]")) {
     element.textContent = ago(element.dataset.measuredAt);
   }
+  const warning = document.querySelector("[data-measure-warning]");
+  if (warning && lastData) {
+    const { at } = latestReading(lastData.current, lastData.history);
+    warning.hidden = !at || minutesAgo(at) <= STALE_MEASURE_MIN;
+    if (at) warning.textContent = `⚠️ Letzte Messung ${ago(at)}; älter als 20 Minuten.`;
+  }
+}
+
+function validSnapshot(data) {
+  const validTime = (value) => typeof value === "string" && Number.isFinite(new Date(value).getTime());
+  const checks = {
+    current: (c) => validTime(c.measured_at) && Number.isFinite(c.temp_2m),
+    history: (h) => Array.isArray(h.samples) && h.samples.every((s) => validTime(s.t)),
+    forecast: (f) => Array.isArray(f.days) && f.days.every((d) => validTime(d.date)),
+    rain: (r) => validTime(r.today?.date) && validTime(r.yesterday?.date),
+  };
+  return data && validTime(data.generated_at) && Object.entries(checks).every(([key, check]) => {
+    const section = data[key];
+    if (!section || !["ok", "stale", "error"].includes(section.status)) return false;
+    if (section.status === "error") return section.data === null;
+    return section.data && check(section.data);
+  });
 }
 
 async function load() {
+  if (loading || document.hidden) return;
+  loading = true;
+  let timer;
   try {
-    const res = await fetch(`${DATA_URL}?t=${Date.now()}`, { cache: "no-store" });
+    if (!DATA_URL) throw new Error("Live-Datenadresse fehlt in config.js");
+    const endpoint = new URL(DATA_URL);
+    if (endpoint.pathname !== "/weather.json" || endpoint.search || endpoint.hash ||
+        endpoint.username || endpoint.password ||
+        (endpoint.protocol !== "https:" && !(endpoint.protocol === "http:" && ["localhost", "127.0.0.1"].includes(endpoint.hostname)))) {
+      throw new Error("Ungültige Live-Datenadresse");
+    }
+    const controller = new AbortController();
+    timer = setTimeout(() => controller.abort(), 15000);
+    const res = await fetch(endpoint.href, { cache: "no-store", signal: controller.signal });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
+    if (!validSnapshot(data)) {
+      throw new Error("Ungültige Wetterdaten");
+    }
+    lastLoadError = null;
     if (!lastData || data.generated_at !== lastData.generated_at) {
       lastData = data;
       render(data);
     } else {
+      lastData = data;
       updateStatus();
     }
   } catch (e) {
-    updateStatus(e.message);
+    lastLoadError = e.message;
+    updateStatus();
+  } finally {
+    clearTimeout(timer);
+    loading = false;
   }
 }
 

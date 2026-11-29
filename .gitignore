@@ -1,2 +1,7 @@
 site/data/
 __pycache__/
+.tools/
+.venv/
+.venv-workers/
+.wrangler/
+scripts/vendor/

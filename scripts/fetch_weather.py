@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Collect Berghausen station data from wetter.rlp.de and write one JSON file.
+"""Collect Berghausen station data for the live service and local JSON exports.
 
 The station page (wetter.rlp.de) embeds its data via iframes served by
 dlr-web-daten1.aspdienste.de. This script fetches exactly those iframe pages,
-extracts the values and writes ``weather.json`` for the static website.
+extracts the values for the shared live snapshot or a local ``weather.json``.
 
 Each section (current, forecast, history, rain) is fetched independently. If a
 section fails, the last good value from the previously published JSON is kept
@@ -13,6 +13,8 @@ and marked as ``stale`` so the website never shows failed data as fresh.
 from __future__ import annotations
 
 import argparse
+import asyncio
+import inspect
 import json
 import re
 import sys
@@ -327,52 +329,88 @@ def now_iso() -> str:
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
 
 
-def section(prev: dict | None, fn) -> dict:
-    """Run fn(); on failure fall back to the previous good data, marked stale."""
-    try:
-        data = fn()
-        return {"status": "ok", "updated_at": now_iso(), "error": None, "data": data}
-    except Exception as e:  # noqa: BLE001 - every failure must be reported, not crash the run
-        msg = f"{type(e).__name__}: {e}" if not isinstance(e, (RuntimeError, ParseError)) else str(e)
-        print(f"WARN: {msg}", file=sys.stderr)
-        if prev and prev.get("data") is not None:
-            return {"status": "stale", "updated_at": prev.get("updated_at"), "error": msg, "data": prev["data"]}
-        return {"status": "error", "updated_at": None, "error": msg, "data": None}
+def failed_section(prev: dict | None, e: Exception) -> dict:
+    msg = f"{type(e).__name__}: {e}" if not isinstance(e, (RuntimeError, ParseError)) else str(e)
+    print(f"WARN: {msg}", file=sys.stderr)
+    if prev and prev.get("data") is not None:
+        return {"status": "stale", "updated_at": prev.get("updated_at"), "error": msg, "data": prev["data"]}
+    return {"status": "error", "updated_at": None, "error": msg, "data": None}
 
 
 def collect(prev: dict, fetcher=fetch, today_mez: date | None = None) -> dict:
-    prev = prev or {}
+    steps = collection_steps(prev or {})
+    step = next(steps)
     requests_made = 0
+    while True:
+        key, url, parser = step
+        try:
+            if requests_made and fetcher is fetch:
+                time.sleep(REQUEST_PAUSE_S)
+            requests_made += 1
+            result = successful_section(parser(fetcher(url)))
+        except Exception as e:
+            result = failed_section((prev or {}).get(key), e)
+        try:
+            step = steps.send(result)
+        except StopIteration as finished:
+            return finished.value
 
-    def get(key, **fmt):
-        nonlocal requests_made
-        if requests_made and fetcher is fetch:
-            time.sleep(REQUEST_PAUSE_S)
-        requests_made += 1
-        return fetcher(URLS[key].format(**fmt))
 
-    current = section(prev.get("current"), lambda: parse_current(get("current")))
-    forecast = section(prev.get("forecast"), lambda: parse_forecast(get("forecast")))
-    history = section(prev.get("history"), lambda: parse_history(get("history")))
+async def collect_async(prev: dict, fetcher, pause=REQUEST_PAUSE_S, sleep=asyncio.sleep) -> dict:
+    """Run the same collection steps with nonblocking network requests and pauses."""
+    prev = prev or {}
+    steps = collection_steps(prev)
+    step = next(steps)
+    requests_made = 0
+    while True:
+        key, url, parser = step
+        try:
+            if requests_made and pause:
+                await sleep(pause)
+            requests_made += 1
+            body = fetcher(url)
+            if inspect.isawaitable(body):
+                body = await body
+            result = successful_section(parser(body))
+        except Exception as e:  # each failed section is logged and explicitly marked
+            result = failed_section(prev.get(key), e)
+        try:
+            step = steps.send(result)
+        except StopIteration as finished:
+            return finished.value
 
-    def rain():
-        if current["status"] != "ok":
-            raise RuntimeError("Tagesniederschlag heute nicht verfügbar (Aktuell-Abruf fehlgeschlagen)")
+
+def successful_section(data):
+    return {"status": "ok", "updated_at": now_iso(), "error": None, "data": data}
+
+
+def collection_steps(prev):
+    """Yield requests/parsers and accept section results, including rain dependencies."""
+    current = yield "current", URLS["current"], parse_current
+    forecast = yield "forecast", URLS["forecast"], parse_forecast
+    history = yield "history", URLS["history"], parse_history
+
+    if current["status"] != "ok":
+        rain_sec = failed_section(prev.get("rain"), RuntimeError(
+            "Tagesniederschlag heute nicht verfügbar (Aktuell-Abruf fehlgeschlagen)"))
+    else:
         cur = current["data"]
         today = date.fromisoformat(cur["date"])
         yesterday = today - timedelta(days=1)
-        y_mm = parse_daily_rain(get("daily", y=yesterday.year, m=yesterday.month), yesterday)
-        if y_mm is None:
-            prev_rain = (prev.get("rain") or {}).get("data") or {}
-            py = prev_rain.get("yesterday") or {}
-            if py.get("date") == yesterday.isoformat():
-                y_mm = py.get("mm")
-        return {
-            "today": {"date": today.isoformat(), "mm": cur["rain_today"], "as_of": cur["measured_at"]},
-            "yesterday": {"date": yesterday.isoformat(), "mm": y_mm},
-        }
 
-    rain_sec = section(prev.get("rain"), rain)
+        def rain(html):
+            y_mm = parse_daily_rain(html, yesterday)
+            if y_mm is None:
+                prev_rain = (prev.get("rain") or {}).get("data") or {}
+                py = prev_rain.get("yesterday") or {}
+                if py.get("date") == yesterday.isoformat():
+                    y_mm = py.get("mm")
+            return {
+                "today": {"date": today.isoformat(), "mm": cur["rain_today"], "as_of": cur["measured_at"]},
+                "yesterday": {"date": yesterday.isoformat(), "mm": y_mm},
+            }
+
+        rain_sec = yield "rain", URLS["daily"].format(y=yesterday.year, m=yesterday.month), rain
     return {
         "station": "Berghausen (372 m), Rheinland-Pfalz",
         "source": "Agrarmeteorologie Rheinland-Pfalz (wetter.rlp.de)",

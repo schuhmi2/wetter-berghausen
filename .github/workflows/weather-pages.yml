@@ -1,8 +1,6 @@
-name: Wetterdaten & Pages
+name: Website & Pages
 
 on:
-  schedule:
-    - cron: "2,7,12,17,22,27,32,37,42,47,52,57 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -31,25 +29,25 @@ jobs:
       - name: Tests
         run: |
           python -m unittest discover -s tests
-          node --test tests/test_charts.js
+          node --test tests/*.js
 
       - id: pages
         uses: actions/configure-pages@v5
 
-      - name: Stationsdaten abrufen
-        run: |
-          mkdir -p site/data
-          python scripts/fetch_weather.py \
-            --previous "${{ steps.pages.outputs.base_url }}/data/weather.json" \
-            --out site/data/weather.json
+      - name: Configure live data endpoint
+        env:
+          WEATHER_API_URL: ${{ vars.WEATHER_API_URL }}
+        run: python scripts/configure_site.py
 
       - name: Version static assets
         run: |
           grep -Fq 'href="styles.css"' site/index.html || { echo "::error::Stylesheet reference not found"; exit 1; }
           grep -Fq 'src="app.js"' site/index.html || { echo "::error::Script reference not found"; exit 1; }
+          grep -Fq 'src="config.js"' site/index.html || { echo "::error::Config reference not found"; exit 1; }
           app_hash=$(sha256sum site/app.js | cut -c1-12)
+          config_hash=$(sha256sum site/config.js | cut -c1-12)
           style_hash=$(sha256sum site/styles.css | cut -c1-12)
-          sed -i "s|href=\"styles.css\"|href=\"styles.css?v=${style_hash}\"|; s|src=\"app.js\"|src=\"app.js?v=${app_hash}\"|" site/index.html
+          sed -i "s|href=\"styles.css\"|href=\"styles.css?v=${style_hash}\"|; s|src=\"app.js\"|src=\"app.js?v=${app_hash}\"|; s|src=\"config.js\"|src=\"config.js?v=${config_hash}\"|" site/index.html
 
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -1,0 +1,97 @@
+name: Datendienst (Cloudflare Worker)
+
+# Deploys only when the service code changes. Data updates happen inside the Worker
+# (Durable Object alarm every five minutes) and never need a deployment.
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches: [main]
+    paths:
+      - scripts/fetch_weather.py
+      - scripts/weather_worker.py
+      - wrangler.jsonc
+      - pyproject.toml
+      - uv.lock
+      - .github/workflows/weather-worker.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: weather-worker-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Tests
+        run: |
+          python -m unittest discover -s tests -v
+          node --test tests/*.js
+
+  deploy:
+    needs: test
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - name: Check credentials
+        id: creds
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::warning::CLOUDFLARE_API_TOKEN/CLOUDFLARE_ACCOUNT_ID fehlen – Worker wird nicht deployt (siehe README › Einrichtung)."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.creds.outputs.ok == 'true'
+      - uses: actions/setup-node@v4
+        if: steps.creds.outputs.ok == 'true'
+        with:
+          node-version: "22"
+      - uses: astral-sh/setup-uv@v6
+        if: steps.creds.outputs.ok == 'true'
+
+      - name: Deploy
+        if: steps.creds.outputs.ok == 'true'
+        run: |
+          uv sync --locked
+          uv run pywrangler deploy 2>&1 | tee deploy.log
+          url=$(grep -oE 'https://[A-Za-z0-9.-]+\.workers\.dev' deploy.log | head -n1)
+          [ -n "$url" ] || { echo "::error::workers.dev URL not found in deploy output"; exit 1; }
+          echo "WORKER_URL=$url/weather.json" >> "$GITHUB_ENV"
+
+      - name: Initialize and check endpoint
+        if: steps.creds.outputs.ok == 'true'
+        run: |
+          # First request arms the collection alarm; the first snapshot follows shortly.
+          for i in $(seq 1 12); do
+            status=$(curl -s -o body.json -w '%{http_code}' -H "Origin: https://schuhmi2.github.io" "$WORKER_URL")
+            echo "Versuch $i: HTTP $status"
+            [ "$status" = "200" ] && break
+            sleep 20
+          done
+          [ "$status" = "200" ] || { echo "::error::Endpoint did not return data"; exit 1; }
+          python3 -c "import json; d=json.load(open('body.json')); print({k: d[k].get('status') for k in ('current','forecast','history','rain')}); print('service', d.get('service'))"
+          {
+            echo "### Datendienst"
+            echo ""
+            echo "Endpoint: \`$WORKER_URL\`"
+            echo ""
+            echo "Als Repository-Variable \`WEATHER_API_URL\` setzen (einmalig), dann **Website & Pages** ausführen."
+          } >> "$GITHUB_STEP_SUMMARY"
