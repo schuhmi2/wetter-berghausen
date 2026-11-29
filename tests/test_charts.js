@@ -9,6 +9,9 @@ const vm = require("node:vm");
 const source = readFileSync(join(__dirname, "../site/app.js"), "utf8");
 const { setupInteractiveCharts, renderCurrent } = vm.runInNewContext(`${source}\n({ setupInteractiveCharts, renderCurrent })`, {
   document: { addEventListener() {} },
+  WEATHER_API_URL: "https://weather.example/weather.json",
+  URL, AbortController,
+  setTimeout() {}, clearTimeout() {},
   fetch: () => new Promise(() => {}),
   setInterval() {},
 });

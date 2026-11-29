@@ -1,0 +1,19 @@
+{
+  "name": "wetter-berghausen-data",
+  "main": "scripts/weather_worker.py",
+  "compatibility_date": "2026-11-29",
+  "compatibility_flags": ["python_workers"],
+  "workers_dev": true,
+  "vars": {
+    "PAGES_ORIGIN": "https://schuhmi2.github.io"
+  },
+  "durable_objects": {
+    "bindings": [
+      { "name": "WEATHER", "class_name": "WeatherCache" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["WeatherCache"] }
+  ],
+  "observability": { "enabled": true }
+}
